@@ -33,7 +33,7 @@ public class MenuItem {
     private int quantity = 0;
     @Enumerated(EnumType.STRING)
     @Column(name = "quantity_unit", nullable = false)
-    private QuantityUnit quantityUnit = QuantityUnit.SERVING;
+    private QuantityUnit quantityUnit = QuantityUnit.serving;
     private boolean available = true;
     @Column(name = "image_url")
     private String imageUrl;

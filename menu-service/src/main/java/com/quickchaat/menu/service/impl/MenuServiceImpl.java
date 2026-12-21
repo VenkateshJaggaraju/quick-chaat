@@ -123,7 +123,7 @@ public class MenuServiceImpl implements MenuService {
         item.setDescription(request.description());
         item.setPrice(request.price());
         item.setQuantity(request.quantity() == null ? 0 : request.quantity());
-        item.setQuantityUnit(request.quantityUnit() == null ? QuantityUnit.SERVING : request.quantityUnit());
+        item.setQuantityUnit(request.quantityUnit() == null ? QuantityUnit.serving : request.quantityUnit());
         item.setImageUrl(request.imageUrl());
         if (request.categoryId() != null) {
             Category c = categoryRepository.findById(request.categoryId()).orElseThrow(() -> ApiException.badRequest("Unknown category"));
