@@ -1,10 +1,11 @@
-import '../../styles/MenuManager.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
+import { restaurantApi } from '../../api/restaurants'
 import { Empty, ErrorNote, money } from '../../components/ui'
-import type { Category, MenuItem, Restaurant } from '../../types'
+import type { Category, MenuItem } from '../../types'
 
 export default function MenuManager() {
   const queryClient = useQueryClient()
@@ -18,8 +19,7 @@ export default function MenuManager() {
 
   const restaurants = useQuery({
     queryKey: ['my-restaurants'],
-    queryFn: async () =>
-      (await api.get<Restaurant[]>('/api/restaurants/owner/me')).data,
+    queryFn: restaurantApi.mine,
   })
 
   const restaurantId = restaurants.data?.[0]?.id
@@ -90,7 +90,14 @@ export default function MenuManager() {
   })
 
   if (!restaurantId) {
-    return <Empty>Register your restaurant first from the Incoming orders tab.</Empty>
+    return (
+      <Empty>
+        Add your restaurant first.{' '}
+        <Link to="/restaurant/new" className="font-medium text-brand underline">
+          Add restaurant
+        </Link>
+      </Empty>
+    )
   }
 
   const mutationWithError = [addCategory, addItem, toggleAvailability, removeItem]
@@ -101,7 +108,7 @@ export default function MenuManager() {
   }
 
   return (
-    <div className="menumanager-utility-1">
+    <div className="space-y-6">
       <ErrorNote
         msg={
           mutationWithError
@@ -110,16 +117,16 @@ export default function MenuManager() {
         }
       />
 
-      <div className="menumanager-utility-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <form
           onSubmit={(event) => {
             event.preventDefault()
             addCategory.mutate()
           }}
-          className="card menumanager-utility-3"
+          className="card space-y-2"
         >
-          <h2 className="menumanager-utility-4">New category</h2>
-          <div className="menumanager-utility-5">
+          <h2 className="font-semibold">New category</h2>
+          <div className="flex gap-2">
             <input
               className="input"
               placeholder="e.g. Starters"
@@ -131,8 +138,8 @@ export default function MenuManager() {
           </div>
         </form>
 
-        <form onSubmit={submitItem} className="card menumanager-utility-3">
-          <h2 className="menumanager-utility-4">New item</h2>
+        <form onSubmit={submitItem} className="card space-y-2">
+          <h2 className="font-semibold">New item</h2>
           <input
             className="input"
             placeholder="Name"
@@ -150,7 +157,7 @@ export default function MenuManager() {
               setForm({ ...form, description: event.target.value })
             }
           />
-          <div className="menumanager-utility-5">
+          <div className="flex gap-2">
             <input
               className="input"
               placeholder="Price"
@@ -181,17 +188,17 @@ export default function MenuManager() {
         </form>
       </div>
 
-      <ul className="menumanager-utility-6">
+      <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
         {menu.data?.map((item) => (
           <li
             key={item.id}
-            className="menumanager-utility-7"
+            className="flex items-center justify-between gap-2 p-4"
           >
             <span>
               {item.name} · {money(item.price)}{' '}
-              <span className="menumanager-utility-8">{item.category}</span>
+              <span className="text-xs text-stone-400">{item.category}</span>
             </span>
-            <span className="menumanager-utility-5">
+            <span className="flex gap-2">
               <button
                 className="btn-ghost"
                 onClick={() => toggleAvailability.mutate(item)}
