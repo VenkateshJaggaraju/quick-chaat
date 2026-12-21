@@ -1,2 +1,4 @@
 databaseChangeLog:
   - include: { file: db/changelog/001-init.sql }
+  - include: { file: db/changelog/002-menu-item-quantity.sql }
+  - include: { file: db/changelog/003-menu-item-quantity-unit.sql }

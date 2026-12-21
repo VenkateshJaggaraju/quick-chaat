@@ -25,7 +25,9 @@ public class MenuController {
     @PostMapping("/api/restaurants/{restaurantId}/categories")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize(OWNER)
-    public CategoryResponse createCategory(@AuthenticationPrincipal AuthUser user, @PathVariable Long restaurantId, @Valid @RequestBody CategoryRequest request) {
+    public CategoryResponse createCategory(@AuthenticationPrincipal AuthUser user,
+                                           @PathVariable Long restaurantId,
+                                           @Valid @RequestBody CategoryRequest request) {
         return menuService.createCategory(user, restaurantId, request);
     }
 
@@ -37,7 +39,9 @@ public class MenuController {
     @PostMapping("/api/restaurants/{restaurantId}/menu-items")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize(OWNER)
-    public MenuItemResponse add(@AuthenticationPrincipal AuthUser user, @PathVariable Long restaurantId, @Valid @RequestBody MenuItemRequest request) {
+    public MenuItemResponse add(@AuthenticationPrincipal AuthUser user,
+                                @PathVariable Long restaurantId,
+                                @Valid @RequestBody MenuItemRequest request) {
         return menuService.addItem(user, restaurantId, request);
     }
 
@@ -47,7 +51,8 @@ public class MenuController {
     }
 
     @PostMapping("/api/menu-items/search")
-    public PageResponse<MenuItemResponse> search(@RequestBody MenuSearchRequest request, Pageable pageable) {
+    public PageResponse<MenuItemResponse> search(@RequestBody MenuSearchRequest request,
+                                                 Pageable pageable) {
         return menuService.search(request.q(), request.restaurantId(), request.available(), request.maxPrice(), pageable);
     }
 
@@ -58,7 +63,9 @@ public class MenuController {
 
     @PutMapping("/api/menu-items/{id}")
     @PreAuthorize(OWNER)
-    public MenuItemResponse update(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @Valid @RequestBody MenuItemRequest request) {
+    public MenuItemResponse update(@AuthenticationPrincipal AuthUser user,
+                                   @PathVariable Long id,
+                                   @Valid @RequestBody MenuItemRequest request) {
         return menuService.update(user, id, request);
     }
 
@@ -71,13 +78,17 @@ public class MenuController {
 
     @PatchMapping("/api/menu-items/{id}/availability")
     @PreAuthorize(OWNER)
-    public MenuItemResponse availability(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @RequestBody AvailabilityRequest request) {
+    public MenuItemResponse availability(@AuthenticationPrincipal AuthUser user,
+                                         @PathVariable Long id,
+                                         @RequestBody AvailabilityRequest request) {
         return menuService.setAvailability(user, id, request.available());
     }
 
     @PatchMapping("/api/menu-items/{id}/price")
     @PreAuthorize(OWNER)
-    public MenuItemResponse price(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @Valid @RequestBody PriceRequest request) {
+    public MenuItemResponse price(@AuthenticationPrincipal AuthUser user,
+                                  @PathVariable Long id,
+                                  @Valid @RequestBody PriceRequest request) {
         return menuService.setPrice(user, id, request.price());
     }
 

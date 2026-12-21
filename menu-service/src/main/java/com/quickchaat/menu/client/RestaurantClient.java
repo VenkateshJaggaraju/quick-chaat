@@ -7,7 +7,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "restaurant-service", fallback = RestaurantClient.Fallback.class)
+@FeignClient(name = "restaurant-service", fallback = RestaurantClient.Fallback.class,
+        configuration = RestaurantFeignConfig.class)
 public interface RestaurantClient {
     record RestaurantInfo(Long id, Long ownerId, String name, boolean open, boolean approved) {
     }
