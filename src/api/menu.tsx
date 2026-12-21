@@ -1,5 +1,5 @@
 import { api } from './client'
-import type { Category, MenuItem } from '../types'
+import type { Category, MenuItem, Page } from '../types'
 
 export interface MenuItemRequest {
   name: string
@@ -14,6 +14,21 @@ export interface MenuItemRequest {
 export type QuantityUnit = 'SERVING' | 'PIECE' | 'G' | 'KG' | 'ML' | 'L'
 
 export const menuApi = {
+  /** POST /api/menu-items/search with Spring Data pagination parameters. */
+  searchItems: async (
+    restaurantId: number,
+    q: string,
+    page = 0,
+    size = 9,
+  ) =>
+    (
+      await api.post<Page<MenuItem>>(
+        '/api/menu-items/search',
+        { q: q.trim() || null, restaurantId },
+        { params: { page, size } },
+      )
+    ).data,
+
   /** POST /api/restaurants/{restaurantId}/menu-items (menu-service). */
   addItem: async (restaurantId: number, body: MenuItemRequest) =>
     (

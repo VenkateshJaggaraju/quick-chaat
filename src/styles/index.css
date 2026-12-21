@@ -80,6 +80,8 @@ body {
 }
 
 :root[data-theme='dark'] .card,
+:root[data-theme='dark'] .restaurantmenu-card,
+:root[data-theme='dark'] .restaurantmenu-empty,
 :root[data-theme='dark'] .input,
 :root[data-theme='dark'] .field,
 :root[data-theme='dark'] [class~='bg-white'],

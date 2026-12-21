@@ -6,6 +6,7 @@ import { api, errorMessage } from '../../api/client'
 import { menuApi, type QuantityUnit } from '../../api/menu'
 import { restaurantApi } from '../../api/restaurants'
 import { Empty, ErrorNote, money } from '../../components/ui'
+import { menuItemImage } from '../../utils/menuItemImage'
 import type { MenuItem } from '../../types'
 
 export default function MenuManager() {
@@ -42,6 +43,7 @@ export default function MenuManager() {
 
   const refreshMenu = () => {
     queryClient.invalidateQueries({ queryKey: ['menu'] })
+    queryClient.invalidateQueries({ queryKey: ['owner-menu-search'] })
     queryClient.invalidateQueries({ queryKey: ['categories'] })
   }
 
@@ -237,6 +239,13 @@ export default function MenuManager() {
             key={item.id}
             className="flex items-center justify-between gap-2 p-4"
           >
+            {menuItemImage(item) ? (
+              <img
+                src={menuItemImage(item)}
+                alt={item.name}
+                className="h-14 w-14 shrink-0 rounded-md bg-white object-contain"
+              />
+            ) : null}
             <span>
               {item.name} · {money(item.price)}{' '}
               <span className="text-xs text-stone-400">{item.category}</span>

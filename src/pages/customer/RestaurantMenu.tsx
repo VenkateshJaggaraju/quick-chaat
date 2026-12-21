@@ -1,13 +1,19 @@
 import '../../styles/RestaurantMenu.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
+import { menuApi } from '../../api/menu'
 import { ErrorNote, money } from '../../components/ui'
+import { isMuttonBoneItem, menuItemImage } from '../../utils/menuItemImage'
 import type { MenuItem, Restaurant } from '../../types'
 
 export default function RestaurantMenu() {
   const { id } = useParams()
   const queryClient = useQueryClient()
+  const [search, setSearch] = useState('')
+  const [page, setPage] = useState(0)
+  const restaurantId = Number(id)
 
   const restaurant = useQuery({
     queryKey: ['restaurant', id],
@@ -16,9 +22,9 @@ export default function RestaurantMenu() {
   })
 
   const menu = useQuery({
-    queryKey: ['menu', id],
-    queryFn: async () =>
-      (await api.get<MenuItem[]>(`/api/restaurants/${id}/menu`)).data,
+    queryKey: ['menu-search', restaurantId, search, page],
+    enabled: Number.isFinite(restaurantId) && restaurantId > 0,
+    queryFn: () => menuApi.searchItems(restaurantId, search, page, 9),
   })
 
   const addToCart = useMutation({
@@ -33,15 +39,6 @@ export default function RestaurantMenu() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cart'] }),
   })
 
-  const groupedMenu = Object.entries(
-    (menu.data ?? []).reduce<Record<string, MenuItem[]>>((groups, item) => {
-      const category = item.category ?? 'Menu'
-      groups[category] ??= []
-      groups[category].push(item)
-      return groups
-    }, {}),
-  )
-
   return (
     <div className="restaurantmenu-utility-1">
       <div>
@@ -50,41 +47,87 @@ export default function RestaurantMenu() {
       </div>
 
       <ErrorNote
-        msg={addToCart.isError ? errorMessage(addToCart.error) : undefined}
+        msg={
+          addToCart.isError
+            ? errorMessage(addToCart.error)
+            : menu.isError
+              ? errorMessage(menu.error)
+              : undefined
+        }
       />
 
-      {groupedMenu.map(([category, items]) => (
-        <section key={category}>
-          <h2 className="restaurantmenu-utility-4">{category}</h2>
-          <ul className="restaurantmenu-utility-5">
-            {items.map((item) => (
-              <li
-                key={item.id}
-                className="restaurantmenu-utility-6"
-              >
-                <div>
+      <label className="restaurantmenu-search">
+        <span className="sr-only">Search menu items</span>
+        <input
+          type="search"
+          placeholder="Search menu items"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value)
+            setPage(0)
+          }}
+        />
+      </label>
+
+      {menu.isLoading ? <p>Loading menu items…</p> : null}
+      {!menu.isLoading && menu.data?.content.length === 0 ? (
+        <p className="restaurantmenu-empty">No menu items found.</p>
+      ) : null}
+
+      {menu.data && menu.data.content.length > 0 ? (
+        <>
+          <ul className="restaurantmenu-grid">
+            {menu.data.content.map((item) => (
+              <li key={item.id} className="restaurantmenu-card">
+                {menuItemImage(item) ? (
+                  <img
+                    src={menuItemImage(item)}
+                    alt={item.name}
+                    className={`restaurantmenu-card-image ${isMuttonBoneItem(item) ? 'mutton-bone-crop' : ''}`}
+                  />
+                ) : null}
+                <div className="restaurantmenu-card-body">
                   <p className="restaurantmenu-utility-7">{item.name}</p>
                   <p className="restaurantmenu-utility-8">
                     {item.description}
                   </p>
                   <p className="restaurantmenu-utility-9">{money(item.price)}</p>
+                  <button
+                    className="btn"
+                    disabled={
+                      !item.available ||
+                      addToCart.isPending ||
+                      restaurant.data?.open === false
+                    }
+                    onClick={() => addToCart.mutate(item)}
+                  >
+                    {item.available ? 'Add to cart' : 'Sold out'}
+                  </button>
                 </div>
-                <button
-                  className="btn"
-                  disabled={
-                    !item.available ||
-                    addToCart.isPending ||
-                    restaurant.data?.open === false
-                  }
-                  onClick={() => addToCart.mutate(item)}
-                >
-                  {item.available ? 'Add to cart' : 'Sold out'}
-                </button>
               </li>
             ))}
           </ul>
-        </section>
-      ))}
+          {menu.data.totalPages > 1 ? (
+            <nav className="restaurantmenu-pagination" aria-label="Menu pages">
+              <button
+                className="btn-ghost"
+                disabled={page === 0 || menu.isFetching}
+                onClick={() => setPage((current) => current - 1)}
+              >
+                Previous
+              </button>
+              <span>Page {menu.data.page + 1} of {menu.data.totalPages}</span>
+              <button
+                className="btn-ghost"
+                disabled={page + 1 >= menu.data.totalPages || menu.isFetching}
+                onClick={() => setPage((current) => current + 1)}
+              >
+                Next
+              </button>
+            </nav>
+          ) : null}
+        </>
+      ) : null}
     </div>
   )
 }

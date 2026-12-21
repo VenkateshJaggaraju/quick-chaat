@@ -1,9 +1,13 @@
+import '../../styles/RestaurantMenu.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
+import { menuApi } from '../../api/menu'
 import { restaurantApi } from '../../api/restaurants'
 import { Empty, ErrorNote, StatusBadge, money } from '../../components/ui'
-import type { Order, OrderStatus, Page } from '../../types'
+import { isMuttonBoneItem, menuItemImage } from '../../utils/menuItemImage'
+import type { MenuItem, Order, OrderStatus, Page } from '../../types'
 
 const NEXT: Partial<Record<OrderStatus, { to: OrderStatus; label: string }>> = {
   CONFIRMED: { to: 'ACCEPTED', label: 'Accept' },
@@ -13,6 +17,8 @@ const NEXT: Partial<Record<OrderStatus, { to: OrderStatus; label: string }>> = {
 
 export default function RestaurantOrders() {
   const queryClient = useQueryClient()
+  const [menuSearch, setMenuSearch] = useState('')
+  const [menuPage, setMenuPage] = useState(0)
 
   const restaurants = useQuery({
     queryKey: ['my-restaurants'],
@@ -32,6 +38,12 @@ export default function RestaurantOrders() {
           {},
         )
       ).data,
+  })
+
+  const menu = useQuery({
+    queryKey: ['owner-menu-search', restaurant?.id, menuSearch, menuPage],
+    enabled: !!restaurant,
+    queryFn: () => menuApi.searchItems(restaurant!.id, menuSearch, menuPage, 9),
   })
 
   const updateOrder = useMutation({
@@ -99,9 +111,84 @@ export default function RestaurantOrders() {
             ? errorMessage(updateOrder.error)
             : toggleAvailability.isError
               ? errorMessage(toggleAvailability.error)
+              : menu.isError
+                ? errorMessage(menu.error)
               : undefined
         }
       />
+
+      <section className="space-y-4" aria-labelledby="owner-menu-heading">
+        <div>
+          <h2 id="owner-menu-heading" className="text-xl font-semibold">
+            Menu items
+          </h2>
+          <p className="text-sm text-stone-500">
+            Search and browse your menu.
+          </p>
+        </div>
+        <label className="restaurantmenu-search">
+          <span className="sr-only">Search menu items</span>
+          <input
+            type="search"
+            placeholder="Search menu items"
+            value={menuSearch}
+            onChange={(event) => {
+              setMenuSearch(event.target.value)
+              setMenuPage(0)
+            }}
+          />
+        </label>
+        {menu.isLoading ? <p>Loading menu items…</p> : null}
+        {!menu.isLoading && menu.data?.content.length === 0 ? (
+          <Empty>No menu items found.</Empty>
+        ) : null}
+        {menu.data && menu.data.content.length > 0 ? (
+          <>
+            <ul className="restaurantmenu-grid">
+              {menu.data.content.map((item: MenuItem) => (
+                <li key={item.id} className="restaurantmenu-card">
+                  {menuItemImage(item) ? (
+                    <img
+                      src={menuItemImage(item)}
+                      alt={item.name}
+                      className={`restaurantmenu-card-image ${isMuttonBoneItem(item) ? 'mutton-bone-crop' : ''}`}
+                    />
+                  ) : null}
+                  <div className="restaurantmenu-card-body">
+                    <p className="restaurantmenu-utility-7">{item.name}</p>
+                    <p className="restaurantmenu-utility-8">
+                      {item.description}
+                    </p>
+                    <p className="restaurantmenu-utility-9">{money(item.price)}</p>
+                    <p className="text-sm text-stone-500">
+                      {item.available ? 'Available' : 'Unavailable'}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {menu.data.totalPages > 1 ? (
+              <nav className="restaurantmenu-pagination" aria-label="Menu pages">
+                <button
+                  className="btn-ghost"
+                  disabled={menuPage === 0 || menu.isFetching}
+                  onClick={() => setMenuPage((current) => current - 1)}
+                >
+                  Previous
+                </button>
+                <span>Page {menu.data.page + 1} of {menu.data.totalPages}</span>
+                <button
+                  className="btn-ghost"
+                  disabled={menuPage + 1 >= menu.data.totalPages || menu.isFetching}
+                  onClick={() => setMenuPage((current) => current + 1)}
+                >
+                  Next
+                </button>
+              </nav>
+            ) : null}
+          </>
+        ) : null}
+      </section>
 
       {liveOrders.length === 0 && <Empty>No active orders right now.</Empty>}
 
