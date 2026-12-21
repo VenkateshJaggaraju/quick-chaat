@@ -35,22 +35,26 @@ export default function Shell({ children }: { children: ReactNode }) {
             <NavLink to={user ? homeFor(user.role) : '/'} end className={({ isActive }) => isActive ? 'shell-nav-link--active' : 'shell-nav-link'}>
               Home
             </NavLink>
-            <NavLink
-              to="/cart"
-              end
-              onClick={(event) => {
-                if (user && user.role !== 'CUSTOMER') event.preventDefault()
-              }}
-              aria-disabled={!!user && user.role !== 'CUSTOMER'}
-              title={user && user.role !== 'CUSTOMER' ? 'Cart is available to customers only' : undefined}
-              className={({ isActive }) => {
-                const restricted = !!user && user.role !== 'CUSTOMER'
-                return `${isActive ? 'shell-nav-link--active' : 'shell-nav-link'} ${restricted ? 'shell-nav-link--restricted' : ''}`
-              }}
-            >
-              Cart
-            </NavLink>
-            <NavLink to="/orders" end className={navLinkClass}>My orders</NavLink>
+            {user?.role !== 'RESTAURANT_OWNER' && (
+              <>
+                <NavLink
+                  to="/cart"
+                  end
+                  onClick={(event) => {
+                    if (user && user.role !== 'CUSTOMER') event.preventDefault()
+                  }}
+                  aria-disabled={!!user && user.role !== 'CUSTOMER'}
+                  title={user && user.role !== 'CUSTOMER' ? 'Cart is available to customers only' : undefined}
+                  className={({ isActive }) => {
+                    const restricted = !!user && user.role !== 'CUSTOMER'
+                    return `${isActive ? 'shell-nav-link--active' : 'shell-nav-link'} ${restricted ? 'shell-nav-link--restricted' : ''}`
+                  }}
+                >
+                  Cart
+                </NavLink>
+                <NavLink to="/orders" end className={navLinkClass}>My orders</NavLink>
+              </>
+            )}
             {(!user || user.role === 'CUSTOMER') && (
               <NavLink to="/restaurants" end className={navLinkClass}>
                 Restaurants
