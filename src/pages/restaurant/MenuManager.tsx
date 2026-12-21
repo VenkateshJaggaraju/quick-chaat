@@ -19,7 +19,7 @@ export default function MenuManager() {
     categoryId: '',
     imageUrl: '',
     quantity: '0',
-    quantityUnit: 'SERVING' as QuantityUnit,
+    quantityUnit: 'serving' as QuantityUnit,
   })
 
   const restaurants = useQuery({
@@ -87,7 +87,7 @@ export default function MenuManager() {
         categoryId: '',
         imageUrl: '',
         quantity: '0',
-        quantityUnit: 'SERVING',
+        quantityUnit: 'serving',
       })
       refreshMenu()
     },
@@ -220,12 +220,12 @@ export default function MenuManager() {
                 }
                 aria-label="Quantity unit"
               >
-                <option value="SERVING">servings</option>
-                <option value="PIECE">pieces</option>
-                <option value="G">grams</option>
-                <option value="KG">kilograms</option>
-                <option value="ML">milliliters</option>
-                <option value="L">liters</option>
+                <option value="serving">servings</option>
+                <option value="piece">pieces</option>
+                <option value="g">grams</option>
+                <option value="kg">kilograms</option>
+                <option value="ml">milliliters</option>
+                <option value="l">liters</option>
               </select>
             </div>
           </div>

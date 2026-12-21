@@ -11,7 +11,7 @@ export interface MenuItemRequest {
   quantityUnit: QuantityUnit
 }
 
-export type QuantityUnit = 'SERVING' | 'PIECE' | 'G' | 'KG' | 'ML' | 'L'
+export type QuantityUnit = 'serving' | 'piece' | 'g' | 'kg' | 'ml' | 'l'
 
 export const menuApi = {
   /** POST /api/menu-items/search with Spring Data pagination parameters. */
@@ -34,7 +34,7 @@ export const menuApi = {
     (
       await api.post<MenuItem>(
         `/api/restaurants/${restaurantId}/menu-items`,
-        body,
+        { ...body, quantityUnit: body.quantityUnit.toUpperCase() },
       )
     ).data,
 
