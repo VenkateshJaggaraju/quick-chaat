@@ -56,11 +56,15 @@ export interface AppNotification {
 
 export interface MenuItem {
   id: number
+  restaurantId?: number
   name: string
   description?: string
   price: number
+  quantity: number
+  quantityUnit: 'SERVING' | 'PIECE' | 'G' | 'KG' | 'ML' | 'L'
   available: boolean
   category?: string
+  imageUrl?: string
 }
 
 export interface CartItem {

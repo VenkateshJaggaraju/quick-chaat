@@ -3,9 +3,10 @@ import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
+import { menuApi, type QuantityUnit } from '../../api/menu'
 import { restaurantApi } from '../../api/restaurants'
 import { Empty, ErrorNote, money } from '../../components/ui'
-import type { Category, MenuItem } from '../../types'
+import type { MenuItem } from '../../types'
 
 export default function MenuManager() {
   const queryClient = useQueryClient()
@@ -15,6 +16,9 @@ export default function MenuManager() {
     description: '',
     price: '',
     categoryId: '',
+    imageUrl: '',
+    quantity: '0',
+    quantityUnit: 'SERVING' as QuantityUnit,
   })
 
   const restaurants = useQuery({
@@ -27,23 +31,13 @@ export default function MenuManager() {
   const menu = useQuery({
     queryKey: ['menu', String(restaurantId)],
     enabled: !!restaurantId,
-    queryFn: async () =>
-      (
-        await api.get<MenuItem[]>(
-          `/api/restaurants/${restaurantId}/menu`,
-        )
-      ).data,
+    queryFn: () => menuApi.listItems(restaurantId!),
   })
 
   const categories = useQuery({
     queryKey: ['categories', restaurantId],
     enabled: !!restaurantId,
-    queryFn: async () =>
-      (
-        await api.get<Category[]>(
-          `/api/restaurants/${restaurantId}/categories`,
-        )
-      ).data,
+    queryFn: () => menuApi.listCategories(restaurantId!),
   })
 
   const refreshMenu = () => {
@@ -65,10 +59,7 @@ export default function MenuManager() {
   })
 
   const addCategory = useMutation({
-    mutationFn: () =>
-      api.post(`/api/restaurants/${restaurantId}/categories`, {
-        name: categoryName,
-      }),
+    mutationFn: () => menuApi.addCategory(restaurantId!, categoryName),
     onSuccess: () => {
       setCategoryName('')
       refreshMenu()
@@ -77,14 +68,25 @@ export default function MenuManager() {
 
   const addItem = useMutation({
     mutationFn: () =>
-      api.post(`/api/restaurants/${restaurantId}/menu-items`, {
+      menuApi.addItem(restaurantId!, {
         name: form.name,
         description: form.description,
         price: Number(form.price),
         categoryId: form.categoryId ? Number(form.categoryId) : null,
+        imageUrl: form.imageUrl,
+        quantity: Number(form.quantity),
+        quantityUnit: form.quantityUnit,
       }),
     onSuccess: () => {
-      setForm({ name: '', description: '', price: '', categoryId: '' })
+      setForm({
+        name: '',
+        description: '',
+        price: '',
+        categoryId: '',
+        imageUrl: '',
+        quantity: '0',
+        quantityUnit: 'SERVING',
+      })
       refreshMenu()
     },
   })
@@ -129,7 +131,7 @@ export default function MenuManager() {
           <div className="flex gap-2">
             <input
               className="input"
-              placeholder="e.g. Starters"
+              placeholder="e.g. Starters, Drinks, Desserts"
               value={categoryName}
               onChange={(event) => setCategoryName(event.target.value)}
               required
@@ -157,7 +159,7 @@ export default function MenuManager() {
               setForm({ ...form, description: event.target.value })
             }
           />
-          <div className="flex gap-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             <input
               className="input"
               placeholder="Price"
@@ -183,6 +185,47 @@ export default function MenuManager() {
                 </option>
               ))}
             </select>
+            <input
+              className="input"
+              type="url"
+              placeholder="Image URL (optional)"
+              value={form.imageUrl}
+              onChange={(event) =>
+                setForm({ ...form, imageUrl: event.target.value })
+              }
+            />
+            <div className="flex gap-2">
+              <input
+                className="input min-w-0"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Quantity"
+                aria-label="Available quantity"
+                value={form.quantity}
+                onChange={(event) =>
+                  setForm({ ...form, quantity: event.target.value })
+                }
+              />
+              <select
+                className="input"
+                value={form.quantityUnit}
+                onChange={(event) =>
+                  setForm({
+                    ...form,
+                    quantityUnit: event.target.value as QuantityUnit,
+                  })
+                }
+                aria-label="Quantity unit"
+              >
+                <option value="SERVING">servings</option>
+                <option value="PIECE">pieces</option>
+                <option value="G">grams</option>
+                <option value="KG">kilograms</option>
+                <option value="ML">milliliters</option>
+                <option value="L">liters</option>
+              </select>
+            </div>
           </div>
           <button className="btn">Add item</button>
         </form>
