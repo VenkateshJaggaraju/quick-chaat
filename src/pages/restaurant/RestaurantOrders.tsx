@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
 import { restaurantApi } from '../../api/restaurants'
 import { Empty, ErrorNote, StatusBadge, money } from '../../components/ui'
@@ -76,16 +76,21 @@ export default function RestaurantOrders() {
             Approval: {restaurant.approvalStatus.toLowerCase()}
           </p>
         </div>
-        <button
-          className="btn"
-          disabled={
-            restaurant.approvalStatus !== 'APPROVED' ||
-            toggleAvailability.isPending
-          }
-          onClick={() => toggleAvailability.mutate()}
-        >
-          {restaurant.open ? 'Close restaurant' : 'Open for orders'}
-        </button>
+        <div className="flex items-center gap-2">
+          <Link to="/restaurant/menu" className="btn">
+            Add items
+          </Link>
+          <button
+            className="btn"
+            disabled={
+              restaurant.approvalStatus !== 'APPROVED' ||
+              toggleAvailability.isPending
+            }
+            onClick={() => toggleAvailability.mutate()}
+          >
+            {restaurant.open ? 'Close restaurant' : 'Open for orders'}
+          </button>
+        </div>
       </div>
 
       <ErrorNote
