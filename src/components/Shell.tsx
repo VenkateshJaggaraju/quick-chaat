@@ -1,4 +1,5 @@
 import '../styles/Shell.css'
+import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
@@ -9,9 +10,36 @@ import logo from '../assets/quick-chaat.jpg'
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? 'shell-nav-link--active' : 'shell-nav-link'
 
+type ThemePreference = 'light' | 'dark' | 'system'
+
+const THEME_STORAGE_KEY = 'quickchaat.theme'
+
+function initialTheme(): ThemePreference {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY)
+  return saved === 'light' || saved === 'dark' || saved === 'system'
+    ? saved
+    : 'system'
+}
+
 export default function Shell({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const [theme, setTheme] = useState<ThemePreference>(initialTheme)
+
+  useEffect(() => {
+    const systemPreference = window.matchMedia('(prefers-color-scheme: dark)')
+    const applyTheme = () => {
+      const resolvedTheme =
+        theme === 'system' ? (systemPreference.matches ? 'dark' : 'light') : theme
+      document.documentElement.dataset.theme = resolvedTheme
+    }
+
+    localStorage.setItem(THEME_STORAGE_KEY, theme)
+    applyTheme()
+    if (theme === 'system') systemPreference.addEventListener('change', applyTheme)
+
+    return () => systemPreference.removeEventListener('change', applyTheme)
+  }, [theme])
 
   const unread = useQuery({
     queryKey: ['unread'],
@@ -63,6 +91,19 @@ export default function Shell({ children }: { children: ReactNode }) {
             <NavLink to="/games" className={navLinkClass}>Games</NavLink>
             <NavLink to="/features" className={navLinkClass}>AI service</NavLink>
           </nav>
+
+          <label className="shell-theme-control">
+            <span>Theme</span>
+            <select
+              aria-label="Color theme"
+              value={theme}
+              onChange={(event) => setTheme(event.target.value as ThemePreference)}
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
 
           {user ? <><NavLink
             to="/notifications"

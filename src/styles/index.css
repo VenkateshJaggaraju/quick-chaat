@@ -25,6 +25,101 @@ body {
   min-width: 320px;
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: #e7e5e4;
+  background: #181716;
+}
+
+:root[data-theme='dark'] body {
+  color: #e7e5e4;
+  background: #181716;
+}
+
+:root[data-theme='light'] .shell-utility-1 {
+  background: #fafaf9;
+  color: #292524;
+}
+
+:root[data-theme='light'] .shell-utility-2 {
+  border-color: #e7e5e4;
+  background: #fff;
+}
+
+:root[data-theme='light'] .shell-nav-link {
+  color: #57534e;
+}
+
+:root[data-theme='light'] .shell-nav-link:hover,
+:root[data-theme='light'] .shell-utility-9 {
+  color: #292524;
+}
+
+:root[data-theme='light'] .shell-theme-control {
+  color: #57534e;
+}
+
+:root[data-theme='light'] .shell-theme-control select {
+  border-color: #d6d3d1;
+  background: #fff;
+  color: #292524;
+}
+
+:root[data-theme='dark'] .shell-utility-1 {
+  background: #181716;
+  color: #e7e5e4;
+}
+
+:root[data-theme='dark'] .shell-utility-2 {
+  border-color: #44403c;
+  background: #111110;
+}
+
+:root[data-theme='dark'] .card,
+:root[data-theme='dark'] .input,
+:root[data-theme='dark'] .field,
+:root[data-theme='dark'] [class~='bg-white'],
+:root[data-theme='dark'] [class~='bg-stone-50'],
+:root[data-theme='dark'] [class~='bg-stone-100'],
+:root[data-theme='dark'] [class~='bg-gray-50'],
+:root[data-theme='dark'] [class~='bg-gray-100'] {
+  border-color: #44403c;
+  background-color: #292524;
+  color: #e7e5e4;
+}
+
+:root[data-theme='dark'] [class~='text-stone-900'],
+:root[data-theme='dark'] [class~='text-stone-800'],
+:root[data-theme='dark'] [class~='text-stone-700'],
+:root[data-theme='dark'] [class~='text-stone-600'],
+:root[data-theme='dark'] [class~='text-gray-900'],
+:root[data-theme='dark'] [class~='text-gray-800'],
+:root[data-theme='dark'] [class~='text-gray-700'] {
+  color: #e7e5e4;
+}
+
+:root[data-theme='dark'] [class~='text-stone-500'],
+:root[data-theme='dark'] [class~='text-stone-400'],
+:root[data-theme='dark'] [class~='text-gray-500'] {
+  color: #a8a29e;
+}
+
+:root[data-theme='dark'] [class~='border-stone-200'],
+:root[data-theme='dark'] [class~='border-stone-300'],
+:root[data-theme='dark'] [class~='border-gray-200'] {
+  border-color: #57534e;
+}
+
+:root[data-theme='dark'] .shell-theme-control select {
+  border-color: #57534e;
+  background: #292524;
+  color: #f5f5f4;
+}
+
 .field {
   display: block;
   width: 100%;
