@@ -64,6 +64,12 @@ export const RestaurantOrders = () => {
       queryClient.invalidateQueries({ queryKey: ['my-restaurants'] }),
   })
 
+  const removeMenuItem = useMutation({
+    mutationFn: (itemId: number) => api.delete(`/api/menu-items/${itemId}`),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ['owner-menu-search'] }),
+  })
+
   if (restaurants.isSuccess && !restaurant) {
     return <Navigate to="/restaurant/new" replace />
   }
@@ -113,6 +119,8 @@ export const RestaurantOrders = () => {
             ? errorMessage(updateOrder.error)
             : toggleAvailability.isError
               ? errorMessage(toggleAvailability.error)
+              : removeMenuItem.isError
+                ? errorMessage(removeMenuItem.error)
               : menu.isError
                 ? errorMessage(menu.error)
               : undefined
@@ -166,6 +174,17 @@ export const RestaurantOrders = () => {
                     <p className="text-sm text-stone-500">
                       {item.available ? 'Available' : 'Unavailable'}
                     </p>
+                    <button
+                      className="btn-ghost w-full justify-center text-center text-red-600 hover:bg-red-50 hover:text-red-700"
+                      disabled={removeMenuItem.isPending}
+                      onClick={() => {
+                        if (window.confirm(`Delete ${item.name}?`)) {
+                          removeMenuItem.mutate(item.id)
+                        }
+                      }}
+                    >
+                      DELETE
+                    </button>
                   </div>
                 </li>
               ))}
