@@ -30,13 +30,15 @@ public class RestaurantController {
 
     @PostMapping("/api/restaurants/filter")
     public PageResponse<RestaurantResponse> list(@AuthenticationPrincipal AuthUser user,
-                                                 @RequestBody(required = false) RestaurantSearchRequest request, Pageable pageable) {
+                                                 @RequestBody(required = false) RestaurantSearchRequest request,
+                                                 Pageable pageable) {
         RestaurantSearchRequest filters = request == null ? new RestaurantSearchRequest(null, null, null, null) : request;
         return restaurantService.search(user, filters.q(), filters.cuisine(), filters.open(), filters.approval(), pageable);
     }
 
     @PostMapping("/api/restaurants/search")
-    public PageResponse<RestaurantResponse> search(@AuthenticationPrincipal AuthUser user, @RequestBody RestaurantSearchRequest request, Pageable pageable) {
+    public PageResponse<RestaurantResponse> search(@AuthenticationPrincipal AuthUser user,
+                                                   @RequestBody RestaurantSearchRequest request, Pageable pageable) {
         return restaurantService.search(user, request.q(), request.cuisine(), request.open(), request.approval(), pageable);
     }
 
@@ -66,13 +68,15 @@ public class RestaurantController {
 
     @PutMapping("/api/restaurants/{id}")
     @PreAuthorize("hasAnyRole('RESTAURANT_OWNER','ADMIN')")
-    public RestaurantResponse update(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @Valid @RequestBody RestaurantRequest request) {
+    public RestaurantResponse update(@AuthenticationPrincipal AuthUser user, @PathVariable Long id,
+                                     @Valid @RequestBody RestaurantRequest request) {
         return restaurantService.update(user, id, request);
     }
 
     @PatchMapping("/api/restaurants/{id}/availability")
     @PreAuthorize("hasRole('RESTAURANT_OWNER')")
-    public RestaurantResponse availability(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @RequestBody AvailabilityRequest request) {
+    public RestaurantResponse availability(@AuthenticationPrincipal AuthUser user, @PathVariable Long id,
+                                           @RequestBody AvailabilityRequest request) {
         return restaurantService.setOpen(user, id, request.open());
     }
 

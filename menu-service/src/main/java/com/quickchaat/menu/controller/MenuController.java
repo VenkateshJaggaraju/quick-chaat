@@ -53,7 +53,8 @@ public class MenuController {
     @PostMapping("/api/menu-items/search")
     public PageResponse<MenuItemResponse> search(@RequestBody MenuSearchRequest request,
                                                  Pageable pageable) {
-        return menuService.search(request.q(), request.restaurantId(), request.available(), request.maxPrice(), pageable);
+        return menuService.search(request.q(), request.restaurantId(), request.available(),
+                request.maxPrice(), pageable);
     }
 
     @GetMapping("/api/menu-items/{id}")
