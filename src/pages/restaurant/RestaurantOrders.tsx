@@ -46,6 +46,8 @@ export default function RestaurantOrders() {
     queryFn: () => menuApi.searchItems(restaurant!.id, menuSearch, menuPage, 9),
   })
 
+  const paginationStart = Math.floor(menuPage / 3) * 3
+
   const updateOrder = useMutation({
     mutationFn: (update: { id: string; status: OrderStatus; note?: string }) =>
       api.patch(`/api/orders/${update.id}/status`, {
@@ -137,6 +139,10 @@ export default function RestaurantOrders() {
               setMenuPage(0)
             }}
           />
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="restaurantmenu-search-icon">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="2.5" />
+            <path d="m16 16 5 5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
         </label>
         {menu.isLoading ? <p>Loading menu items…</p> : null}
         {!menu.isLoading && menu.data?.content.length === 0 ? (
@@ -156,9 +162,6 @@ export default function RestaurantOrders() {
                   ) : null}
                   <div className="restaurantmenu-card-body">
                     <p className="restaurantmenu-utility-7">{item.name}</p>
-                    <p className="restaurantmenu-utility-8">
-                      {item.description}
-                    </p>
                     <p className="restaurantmenu-utility-9">{money(item.price)}</p>
                     <p className="text-sm text-stone-500">
                       {item.available ? 'Available' : 'Unavailable'}
@@ -176,7 +179,24 @@ export default function RestaurantOrders() {
                 >
                   Previous
                 </button>
-                <span>Page {menu.data.page + 1} of {menu.data.totalPages}</span>
+                <div className="restaurantmenu-page-numbers">
+                  {Array.from(
+                    {
+                      length: Math.min(3, menu.data.totalPages - paginationStart),
+                    },
+                    (_, index) => paginationStart + index,
+                  ).map((pageNumber) => (
+                    <button
+                      key={pageNumber}
+                      className="btn-ghost restaurantmenu-page-number"
+                      aria-current={pageNumber === menuPage ? 'page' : undefined}
+                      disabled={menu.isFetching}
+                      onClick={() => setMenuPage(pageNumber)}
+                    >
+                      {pageNumber + 1}
+                    </button>
+                  ))}
+                </div>
                 <button
                   className="btn-ghost"
                   disabled={menuPage + 1 >= menu.data.totalPages || menu.isFetching}

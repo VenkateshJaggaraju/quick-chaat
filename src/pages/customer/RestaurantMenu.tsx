@@ -27,6 +27,8 @@ export default function RestaurantMenu() {
     queryFn: () => menuApi.searchItems(restaurantId, search, page, 9),
   })
 
+  const paginationStart = Math.floor(page / 3) * 3
+
   const addToCart = useMutation({
     mutationFn: (item: MenuItem) =>
       api.post('/api/cart/items', {
@@ -92,9 +94,6 @@ export default function RestaurantMenu() {
                 ) : null}
                 <div className="restaurantmenu-card-body">
                   <p className="restaurantmenu-utility-7">{item.name}</p>
-                  <p className="restaurantmenu-utility-8">
-                    {item.description}
-                  </p>
                   <p className="restaurantmenu-utility-9">{money(item.price)}</p>
                   <button
                     className="btn"
@@ -105,7 +104,7 @@ export default function RestaurantMenu() {
                     }
                     onClick={() => addToCart.mutate(item)}
                   >
-                    {item.available ? 'Add to cart' : 'Sold out'}
+                    {item.available ? 'ADD' : 'Sold out'}
                   </button>
                 </div>
               </li>
@@ -120,7 +119,24 @@ export default function RestaurantMenu() {
               >
                 Previous
               </button>
-              <span>Page {menu.data.page + 1} of {menu.data.totalPages}</span>
+              <div className="restaurantmenu-page-numbers">
+                {Array.from(
+                  {
+                    length: Math.min(3, menu.data.totalPages - paginationStart),
+                  },
+                  (_, index) => paginationStart + index,
+                ).map((pageNumber) => (
+                  <button
+                    key={pageNumber}
+                    className="btn-ghost restaurantmenu-page-number"
+                    aria-current={pageNumber === page ? 'page' : undefined}
+                    disabled={menu.isFetching}
+                    onClick={() => setPage(pageNumber)}
+                  >
+                    {pageNumber + 1}
+                  </button>
+                ))}
+              </div>
               <button
                 className="btn-ghost"
                 disabled={page + 1 >= menu.data.totalPages || menu.isFetching}
