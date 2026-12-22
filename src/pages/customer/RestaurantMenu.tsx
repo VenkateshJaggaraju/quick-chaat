@@ -8,7 +8,7 @@ import { ErrorNote, money } from '../../components/ui'
 import { isMuttonBoneItem, menuItemImage } from '../../utils/menuItemImage'
 import type { MenuItem, Restaurant } from '../../types'
 
-export default function RestaurantMenu() {
+export const RestaurantMenu = () => {
   const { id } = useParams()
   const queryClient = useQueryClient()
   const [search, setSearch] = useState('')

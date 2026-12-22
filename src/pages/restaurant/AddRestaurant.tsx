@@ -25,7 +25,7 @@ const APPROVAL_LABEL: Record<Approval, string> = {
  * (/admin/restaurants/new). The backend decides what each role may do:
  * owner-created restaurants start as PENDING, admin-created ones are approved.
  */
-export default function AddRestaurant() {
+export const AddRestaurant = () => {
   const { user } = useAuth()
   const isAdmin = user?.role === 'ADMIN'
   const queryClient = useQueryClient()

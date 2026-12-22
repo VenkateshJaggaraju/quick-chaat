@@ -4,7 +4,7 @@ import { api } from '../api/client'
 import { Empty } from '../components/ui'
 import type { AppNotification, Page } from '../types'
 
-export default function Notifications() {
+export const Notifications = () => {
   const queryClient = useQueryClient()
 
   const notifications = useQuery({

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { api } from '../../api/client'
 import type { Page, Role, User } from '../../types'
 
-export default function AdminUsers() {
+export const AdminUsers = () => {
   const queryClient = useQueryClient()
   const [search, setSearch] = useState('')
   const [role, setRole] = useState<Role | ''>('')

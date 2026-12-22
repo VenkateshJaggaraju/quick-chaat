@@ -19,7 +19,7 @@ const ACTION: Record<string, { path: string; label: string } | undefined> = {
   PICKED_UP: { path: 'complete', label: 'Delivered' },
 }
 
-export default function Deliveries() {
+export const Deliveries = () => {
   const queryClient = useQueryClient()
   const [vehicle, setVehicle] = useState('BIKE')
 

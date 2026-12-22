@@ -6,7 +6,7 @@ import { api, errorMessage } from '../../api/client'
 import { Empty, ErrorNote, money } from '../../components/ui'
 import type { Cart, Order } from '../../types'
 
-export default function CartPage() {
+export const CartPage = () => {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const [address, setAddress] = useState('')

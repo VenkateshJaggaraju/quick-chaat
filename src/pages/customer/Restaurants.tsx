@@ -36,7 +36,7 @@ function restaurantListFrom(payload: unknown): Restaurant[] {
   throw new Error('The customer restaurants API response has no restaurant list.')
 }
 
-export default function Restaurants() {
+export const Restaurants = () => {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [search, setSearch] = useState('')

@@ -1,4 +1,3 @@
-import '../styles/AuthPages.css'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
@@ -8,10 +7,7 @@ import { ErrorNote } from '../components/ui'
 import type { Role } from '../types'
 import { MotionBackground } from '../components/MotionBackground'
 import logo from '../assets/quick-chaat.jpg'
-
-import '../styles/auth.css'
-import '../styles/login.css'
-import '../styles/register.css'
+import '../styles/AuthPages.css'
 
 const beginOAuth = (provider: 'google' | 'github') => {
   const baseUrl = (api.defaults.baseURL ?? window.location.origin).replace(/\/$/, '')
@@ -36,18 +32,16 @@ const SLIDES = [
   },
 ]
 
-function FoodShowcase() {
+const FoodShowcase = () => {
   const [activeSlide, setActiveSlide] = useState(0)
   const current = SLIDES[activeSlide]
 
   return (
-    <div
-      className="authpages-utility-1"
-    >
+    <div className="auth-showcase">
       <svg
         aria-hidden="true"
         viewBox="0 0 320 240"
-        className="authpages-utility-2"
+        className="auth-showcase-art"
       >
         <circle cx="58" cy="56" r="24" fill="none" stroke="#f97316" strokeWidth="10" opacity="0.65" />
         <path
@@ -99,15 +93,15 @@ function FoodShowcase() {
         <rect x="124" y="143" width="14" height="5" rx="2.5" transform="rotate(-12 124 143)" fill="#fef3c7" />
       </svg>
 
-      <div className="authpages-utility-3">
-        <h2 className="authpages-utility-4">
+      <div className="auth-showcase-copy">
+        <h2 className="auth-showcase-title">
           {current.title}
         </h2>
-        <p className="authpages-utility-5">
+        <p className="auth-showcase-description">
           {current.description}
         </p>
 
-        <div className="authpages-utility-6" role="tablist" aria-label="Showcase slides">
+        <div className="auth-slide-dots" role="tablist" aria-label="Showcase slides">
           {SLIDES.map((slide, idx) => (
             <button
               key={slide.title}
@@ -123,28 +117,27 @@ function FoodShowcase() {
   )
 }
 
-function RegisterShowcase() {
+const RegisterShowcase = () => {
   return (
-    <div className="authpages-utility-7">
+    <div className="register-showcase">
       {/* Brand Header */}
-      <div className="authpages-utility-8">
-        <img src={logo} alt="QuickBite" className="authpages-utility-9" />
+      <div className="register-showcase-logo-wrap">
+        <img src={logo} alt="QuickBite" className="auth-logo" />
       </div>
 
       {/* Hero Copy */}
-      <div className="authpages-utility-10">
-        <h2 className="authpages-utility-11">
+      <div className="register-showcase-copy">
+        <h2 className="register-showcase-title">
           Order your favorite food and let{' '}
-          <span className="authpages-utility-12">QuickBite</span> deliver it for you!
+          <span className="register-showcase-brand">QuickBite</span> deliver it for you!
         </h2>
       </div>
 
       {/* Healthy Meal Bowl Illustration */}
-      <div className="authpages-utility-13">
+      <div className="register-showcase-art">
         <svg
           aria-hidden="true"
           viewBox="0 0 320 175"
-          className="authpages-utility-14"
         >
           <path
             d="M24 58 C24 128, 86 164, 160 164 C234 164, 296 128, 296 58 Z"
@@ -206,12 +199,12 @@ export const Login = () => {
   if (user) {
     if (ownerLoginOnly && user.role !== 'RESTAURANT_OWNER') {
       return (
-        <main className="authpages-utility-15">
-          <section className="authpages-utility-16">
-            <p role="alert" className="authpages-utility-17">
+        <main className="auth-access-denied">
+          <section className="auth-access-denied-card">
+            <p role="alert" className="auth-alert">
               You are restricted from adding restaurants. Sign in with a restaurant owner account.
             </p>
-            <button className="login-submit" onClick={() => void logout()}>
+            <button className="auth-submit--login" onClick={() => void logout()}>
               Sign out
             </button>
           </section>
@@ -274,26 +267,26 @@ export const Login = () => {
   }
 
   return (
-    <main className="authpages-utility-18">
+    <main className="auth-page">
       <MotionBackground variant="login" />
 
-      <section className="authpages-utility-19">
+      <section className="auth-card auth-card--login">
         <FoodShowcase />
 
-        <div className="authpages-utility-20">
-          <div className="login-header">
-            <img src={logo} alt="QuickBite" className="authpages-utility-21" />
-            <h1 className="login-title">Welcome User</h1>
-            <p className="login-description">
+        <div className="auth-panel--login">
+          <div className="auth-header--login">
+            <img src={logo} alt="QuickBite" className="auth-header-logo" />
+            <h1 className="auth-title--login">Welcome User</h1>
+            <p className="auth-description--login">
               {ownerLoginOnly
                 ? 'Sign in with your restaurant owner account to add and manage restaurants.'
                 : 'Sign in to your QuickBite account to order fresh meals and track deliveries.'}
             </p>
           </div>
 
-          <form onSubmit={submit} className="login-form">
-            <div className="authpages-utility-22">
-              <label htmlFor="login-email" className="authpages-utility-23">
+          <form onSubmit={submit} className="auth-form--login">
+            <div className="auth-field">
+              <label htmlFor="login-email" className="auth-label">
                 Email Id
               </label>
               <input
@@ -308,17 +301,17 @@ export const Login = () => {
               />
               <span
                 aria-hidden="true"
-                className="authpages-utility-24"
+                className="auth-icon--field"
               >
-                <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <svg className="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </span>
             </div>
 
-            <div className="authpages-utility-22">
-              <label htmlFor="login-password" className="authpages-utility-23">
+            <div className="auth-field">
+              <label htmlFor="login-password" className="auth-label">
                 Password
               </label>
               <input
@@ -335,15 +328,15 @@ export const Login = () => {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="authpages-utility-26"
+                className="auth-password-toggle"
               >
                 {showPassword ? (
-                  <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg className="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
                 ) : (
-                  <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg className="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d="M3 3l18 18" />
                     <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" />
@@ -353,13 +346,13 @@ export const Login = () => {
               </button>
             </div>
 
-            <div className="login-options">
-              <label className="login-checkbox">
+            <div className="auth-login-options">
+              <label className="auth-checkbox-label">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="authpages-utility-27"
+                  className="auth-checkbox"
                 />
                 <span>Remember Me</span>
               </label>
@@ -368,7 +361,7 @@ export const Login = () => {
                 type="button"
                 onClick={requestPasswordReset}
                 disabled={forgotSubmitting}
-                className="login-forgot authpages-utility-28"
+                className="auth-forgot"
               >
                 {forgotSubmitting ? 'Sending...' : 'Forgot Password'}
               </button>
@@ -376,12 +369,12 @@ export const Login = () => {
 
             <ErrorNote msg={err} />
             {notice && (
-              <p role="status" className="authpages-utility-29">
+              <p role="status" className="auth-notice">
                 {notice}
               </p>
             )}
 
-            <button type="submit" disabled={submitting} className="login-submit">
+            <button type="submit" disabled={submitting} className="auth-submit--login">
               {submitting ? 'Logging in...' : 'Login'}
             </button>
 
@@ -389,9 +382,9 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => beginOAuth('google')}
-              className="auth-oauth-button"
+              className="auth-oauth--login"
             >
-              <svg className="authpages-utility-25" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="auth-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"
@@ -414,9 +407,9 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => beginOAuth('github')}
-              className="auth-oauth-button"
+              className="auth-oauth--login"
             >
-              <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg className="auth-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d={[
                     'M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.04c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24',
@@ -432,11 +425,11 @@ export const Login = () => {
             </> : null}
           </form>
 
-          <p className="authpages-utility-30">
+          <p className="auth-footer--login">
             Don't have an account?{' '}
             <Link
               to={ownerLoginOnly ? '/register?role=RESTAURANT_OWNER' : '/register'}
-              className="authpages-utility-31"
+              className="auth-link--login"
             >
               Sign Up
             </Link>
@@ -493,29 +486,29 @@ export const Register = () => {
   }
 
   return (
-    <main className="authpages-utility-18">
+    <main className="auth-page">
       <MotionBackground variant="register" />
 
-      <section className="authpages-utility-32">
+      <section className="auth-card auth-card--register">
         <RegisterShowcase />
 
         {/* Right Form Panel */}
-        <div className="authpages-utility-33">
-          <div className="register-header">
-            <h1 className="register-title">
+        <div className="auth-panel--register">
+          <div className="auth-header--register">
+            <h1 className="auth-title--register">
               Let's create your account and get discounts up to 50%.
             </h1>
-            <p className="register-description">
+            <p className="auth-description--register">
               Join QuickBite to discover nearby kitchens and enjoy fast doorstep delivery.
             </p>
           </div>
 
-          <form onSubmit={submit} className="register-form">
+          <form onSubmit={submit} className="auth-form--register">
             {/* Full name */}
             <div>
               <label
                 htmlFor="register-name"
-                className="authpages-utility-34"
+                className="auth-label--register"
               >
                 Full name
               </label>
@@ -535,7 +528,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-email"
-                className="authpages-utility-34"
+                className="auth-label--register"
               >
                 Email
               </label>
@@ -555,7 +548,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-phone"
-                className="authpages-utility-34"
+                className="auth-label--register"
               >
                 Phone number
               </label>
@@ -574,7 +567,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-password"
-                className="authpages-utility-34"
+                className="auth-label--register"
               >
                 Password
               </label>
@@ -595,18 +588,18 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-role"
-                className="authpages-utility-34"
+                className="auth-label--register"
               >
                 I am a
               </label>
               {ownerSignupOnly ? (
-                <p className="authpages-utility-35">
+                <p className="auth-owner-copy">
                   Restaurant owner
                 </p>
               ) : (
                 <select
                   id="register-role"
-                  className="register-role authpages-utility-36"
+                  className="auth-select"
                   value={f.role}
                   onChange={(e) =>
                     setF({
@@ -624,20 +617,20 @@ export const Register = () => {
             </div>
 
             {/* Privacy Policy & Terms Checkbox */}
-            <label className="authpages-utility-37">
+            <label className="auth-terms">
               <input
                 type="checkbox"
                 checked={acceptedTerms}
                 onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="authpages-utility-38"
+                className="auth-terms-checkbox"
               />
               <span>
                 I have read the{' '}
-                <Link to="/register" className="authpages-utility-39">
+                <Link to="/register" className="auth-link--terms">
                   Privacy Policy
                 </Link>{' '}
                 and agree to the{' '}
-                <Link to="/register" className="authpages-utility-39">
+                <Link to="/register" className="auth-link--terms">
                   Terms of Service
                 </Link>
                 .
@@ -650,7 +643,7 @@ export const Register = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="register-submit"
+              className="auth-submit--register"
             >
               {submitting ? 'Creating account...' : 'SIGN UP'}
             </button>
@@ -661,9 +654,9 @@ export const Register = () => {
               onClick={() =>
                 setErr('Google sign-up is not configured yet. Please fill in your details to register.')
               }
-              className="auth-register-oauth-button"
+              className="auth-oauth--register"
             >
-              <svg className="authpages-utility-25" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="auth-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"
@@ -686,9 +679,9 @@ export const Register = () => {
           </form>
 
           {/* Footer Sign In Link */}
-          <p className="register-terms">
+          <p className="auth-footer--register">
             Already have an account?{' '}
-            <Link to="/login" className="authpages-utility-40">
+            <Link to="/login" className="auth-link--register">
               Sign in
             </Link>
           </p>

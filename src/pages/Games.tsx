@@ -1,3 +1,3 @@
-export default function Games() {
+export const Games = () => {
   return null
 }

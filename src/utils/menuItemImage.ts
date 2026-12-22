@@ -10,7 +10,7 @@ import spriteImage from '../assets/sprite.avif'
 import thumbsUpImage from '../assets/thumbsup.jpg'
 import type { MenuItem } from '../types'
 
-export function menuItemImage(item: MenuItem): string | undefined {
+export const menuItemImage = (item: MenuItem): string | undefined => {
   const name = item.name.toLocaleLowerCase().replace(/[^a-z0-9]/g, '')
   if (name.includes('amburhotdumbiryani')) return amburDumBiryaniImage
   if (name.includes('gunturdumbiryani')) return biryaniImage
@@ -34,7 +34,7 @@ export function menuItemImage(item: MenuItem): string | undefined {
   return undefined
 }
 
-export function isMuttonBoneItem(item: MenuItem): boolean {
+export const isMuttonBoneItem = (item: MenuItem): boolean => {
   const name = item.name.toLocaleLowerCase().replace(/[^a-z0-9]/g, '')
   return (
     name.includes('muttonbouty') ||

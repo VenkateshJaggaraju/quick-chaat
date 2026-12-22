@@ -65,7 +65,7 @@ const featureTypes = [
   },
 ]
 
-export default function FeatureHub() {
+export const FeatureHub = () => {
   const { user } = useAuth()
   const [budget, setBudget] = useState('400')
   const [diet, setDiet] = useState('any')

@@ -6,7 +6,7 @@ import logo from '../assets/quick-chaat.jpg'
 
 const RESEND_SECONDS = 30
 
-const ForgotPasswordOtp = () => {
+export const ForgotPasswordOtp = () => {
   const location = useLocation()
   const navigate = useNavigate()
   // The email is only ever set by the login page AFTER the backend confirmed the account exists.
@@ -113,5 +113,3 @@ const ForgotPasswordOtp = () => {
     </main>
   )
 }
-
-export default ForgotPasswordOtp

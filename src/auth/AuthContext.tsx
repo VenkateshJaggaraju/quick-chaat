@@ -35,7 +35,7 @@ export const homeFor = (role: Role): string => {
   }
 }
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(tokens.get()?.user ?? null)
 
   const acceptAuth = (auth: AuthResponse) => {

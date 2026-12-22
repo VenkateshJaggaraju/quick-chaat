@@ -18,7 +18,7 @@ const FLOW = [
 ]
 const TERMINAL = ['DELIVERED', 'CANCELLED']
 
-export default function OrderTracking() {
+export const OrderTracking = () => {
   const { id } = useParams()
   const queryClient = useQueryClient()
 

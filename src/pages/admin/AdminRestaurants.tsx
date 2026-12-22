@@ -5,7 +5,7 @@ import { restaurantApi } from '../../api/restaurants'
 import { Empty } from '../../components/ui'
 import type { Approval } from '../../types'
 
-export default function AdminRestaurants() {
+export const AdminRestaurants = () => {
   const queryClient = useQueryClient()
   const [approval, setApproval] = useState<Approval>('PENDING')
 

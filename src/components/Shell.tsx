@@ -21,7 +21,7 @@ function initialTheme(): ThemePreference {
     : 'system'
 }
 
-export default function Shell({ children }: { children: ReactNode }) {
+export const Shell = ({ children }: { children: ReactNode }) => {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [theme, setTheme] = useState<ThemePreference>(initialTheme)

@@ -15,7 +15,7 @@ const NEXT: Partial<Record<OrderStatus, { to: OrderStatus; label: string }>> = {
   PREPARING: { to: 'READY_FOR_PICKUP', label: 'Mark ready' },
 }
 
-export default function RestaurantOrders() {
+export const RestaurantOrders = () => {
   const queryClient = useQueryClient()
   const [menuSearch, setMenuSearch] = useState('')
   const [menuPage, setMenuPage] = useState(0)

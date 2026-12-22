@@ -6,7 +6,7 @@ import { ErrorNote } from '../components/ui'
 import type { AuthResponse } from '../types'
 import logo from '../assets/quick-chaat.jpg'
 
-export default function OAuthCallback() {
+export const OAuthCallback = () => {
   const { completeAuth } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState('')

@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import logo from '../assets/quick-chaat.jpg'
 
-const ResetPassword = () => {
+export const ResetPassword = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const state = location.state as { email?: string; otp?: string } | null
@@ -99,4 +99,3 @@ const ResetPassword = () => {
   )
 }
 
-export default ResetPassword

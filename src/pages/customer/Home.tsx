@@ -9,7 +9,7 @@ const FEATURED_DISHES = [
   { name: 'Mutton Bone', image: muttonImage, detail: 'Slow cooked mutton comfort food' },
 ]
 
-export default function Home() {
+export const Home = () => {
   return (
     <section className="home-utility-1">
       <div className="home-utility-2">

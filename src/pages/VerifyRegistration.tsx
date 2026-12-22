@@ -6,7 +6,7 @@ import { homeFor, useAuth } from '../auth/AuthContext'
 import type { AuthResponse } from '../types'
 import logo from '../assets/quick-chaat.jpg'
 
-const VerifyRegistration = () => {
+export const VerifyRegistration = () => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const { completeAuth } = useAuth()
@@ -93,4 +93,3 @@ const VerifyRegistration = () => {
   )
 }
 
-export default VerifyRegistration

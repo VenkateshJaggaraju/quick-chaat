@@ -9,7 +9,7 @@ import { Empty, ErrorNote, money } from '../../components/ui'
 import { menuItemImage } from '../../utils/menuItemImage'
 import type { MenuItem } from '../../types'
 
-export default function MenuManager() {
+export const MenuManager = () => {
   const queryClient = useQueryClient()
   const [categoryName, setCategoryName] = useState('')
   const [form, setForm] = useState({

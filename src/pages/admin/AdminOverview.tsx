@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../../api/client'
 import type { Page, User } from '../../types'
 
-export default function AdminOverview() {
+export const AdminOverview = () => {
   const totalUsers = useQuery({
     queryKey: ['stat-users'],
     queryFn: async () =>

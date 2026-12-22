@@ -6,7 +6,7 @@ import { api } from '../../api/client'
 import { Empty, StatusBadge, money } from '../../components/ui'
 import type { Order, Page } from '../../types'
 
-export default function MyOrders() {
+export const MyOrders = () => {
   const [page, setPage] = useState(0)
 
   const { data } = useQuery({
