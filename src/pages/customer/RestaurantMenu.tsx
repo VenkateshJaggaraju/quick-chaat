@@ -60,13 +60,17 @@ export default function RestaurantMenu() {
         <span className="sr-only">Search menu items</span>
         <input
           type="search"
-          placeholder="Search menu items"
+          placeholder="Search for menu items"
           value={search}
           onChange={(event) => {
             setSearch(event.target.value)
             setPage(0)
           }}
         />
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="restaurantmenu-search-icon">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="2.5" />
+          <path d="m16 16 5 5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
       </label>
 
       {menu.isLoading ? <p>Loading menu items…</p> : null}

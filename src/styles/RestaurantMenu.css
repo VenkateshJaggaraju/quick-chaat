@@ -25,11 +25,15 @@
 }
 
 .restaurantmenu-search {
-  @apply block max-w-xl;
+  @apply relative block w-full max-w-xl;
 }
 
 .restaurantmenu-search input {
-  @apply input;
+  @apply h-20 w-full rounded-2xl border-[3px] border-black bg-white px-6 pr-16 text-lg text-black placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-orange-500;
+}
+
+.restaurantmenu-search-icon {
+  @apply pointer-events-none absolute right-6 top-1/2 h-7 w-7 -translate-y-1/2 text-black;
 }
 
 .restaurantmenu-grid {
