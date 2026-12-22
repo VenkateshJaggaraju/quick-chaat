@@ -1,5 +1,7 @@
 server.port: 8084
 
+quickchaat.jwt.secret: ${JWT_SECRET}
+
 spring:
   application.name: order-service
 
@@ -18,7 +20,7 @@ spring:
     }
   }
 
-  liquibase.change-log: classpath:db/changelog/db.changelog-master.yaml
+  liquibase.change-log: classpath:changelog/db.changelog-master.yaml
 
   data.redis: {
     host: "${REDIS_HOST:localhost}"

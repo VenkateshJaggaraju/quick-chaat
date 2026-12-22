@@ -14,9 +14,11 @@ public interface PartnerRepository extends JpaRepository<DeliveryPartner, Long> 
         select p from DeliveryPartner p where p.available = true
           and (:excluded is null or p.id <> :excluded)
           and not exists (select 1 from Delivery d where d.partnerId = p.id and d.status in
-              (com.quickchaat.delivery.model.Delivery.Status.ASSIGNED, com.quickchaat.delivery.model.Delivery.Status.ACCEPTED, 
-                      com.quickchaat.delivery.model.Delivery.Status.PICKED_UP)
-              )
+                                  (com.quickchaat.delivery.model.Delivery.Status.ASSIGNED, 
+                                          com.quickchaat.delivery.model.Delivery.Status.ACCEPTED, 
+                                          com.quickchaat.delivery.model.Delivery.Status.PICKED_UP
+                                   )
+                           )
         """)
     List<DeliveryPartner> findFree(Long excluded);
 }

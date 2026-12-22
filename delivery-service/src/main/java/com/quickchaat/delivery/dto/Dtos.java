@@ -30,8 +30,8 @@ public final class Dtos {
     }
 
     public record TrackingResponse(Long deliveryId, UUID orderId, String status, Double partnerLatitude,
-                                   Double partnerLongitude, Instant locationUpdatedAt, Double pickupLatitude,
-                                   Double pickupLongitude) {
+                                   Double partnerLongitude, Instant locationUpdatedAt,
+                                   Double pickupLatitude, Double pickupLongitude) {
     }
 
     public record AssignRequest(@NotNull UUID orderId) {

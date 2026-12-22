@@ -40,9 +40,15 @@ public interface DeliveryMapper {
     @Mapping(target = "deliveryId", source = "delivery.id")
     @Mapping(target = "orderId", source = "delivery.orderId")
     @Mapping(target = "status", expression = "java(delivery.getStatus().name())")
-    @Mapping(target = "partnerLatitude", expression = "java(isLive(delivery, deliveryPartner) ? deliveryPartner.getLatitude() : null)")
-    @Mapping(target = "partnerLongitude", expression = "java(isLive(delivery, deliveryPartner) ? deliveryPartner.getLongitude() : null)")
-    @Mapping(target = "locationUpdatedAt", expression = "java(isLive(delivery, deliveryPartner) ? deliveryPartner.getLocationUpdatedAt() : null)")
+    @Mapping(target = "partnerLatitude",
+            expression = "java(isLive(delivery, deliveryPartner) ? deliveryPartner.getLatitude() : null)"
+    )
+    @Mapping(target = "partnerLongitude",
+            expression = "java(isLive(delivery, deliveryPartner) ? deliveryPartner.getLongitude() : null)"
+    )
+    @Mapping(target = "locationUpdatedAt",
+            expression = "java(isLive(delivery, deliveryPartner) ? deliveryPartner.getLocationUpdatedAt() : null)"
+    )
     @Mapping(target = "pickupLatitude", source = "delivery.pickupLat")
     @Mapping(target = "pickupLongitude", source = "delivery.pickupLng")
     TrackingResponse toTrackingResponse(Delivery delivery, DeliveryPartner deliveryPartner);

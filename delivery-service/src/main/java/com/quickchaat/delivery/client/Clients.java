@@ -17,7 +17,8 @@ public final class Clients {
     public record Location(Long id, String name, String address, Double latitude, Double longitude) {
     }
 
-    public record DeliveryDetails(UUID orderId, Long customerId, Long restaurantId, String deliveryAddress) {
+    public record DeliveryDetails(UUID orderId, Long customerId, Long restaurantId,
+                                  String deliveryAddress) {
     }
 
     @FeignClient(name = "restaurant-service", fallback = RestaurantFallback.class)

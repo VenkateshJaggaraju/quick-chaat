@@ -44,7 +44,7 @@ public class RestaurantController {
 
     @GetMapping("/api/restaurants/customer")
     @PreAuthorize("hasRole('CUSTOMER')")
-    public PageResponse<RestaurantResponse> allForCustomer(@AuthenticationPrincipal AuthUser user, Pageable pageable) {
+    public PageResponse<RestaurantResponse> allRestaurantsForCustomer(@AuthenticationPrincipal AuthUser user, Pageable pageable) {
         return restaurantService.search(user, null, null, null, null, pageable);
     }
 

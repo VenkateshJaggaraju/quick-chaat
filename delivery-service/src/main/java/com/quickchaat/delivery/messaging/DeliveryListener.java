@@ -17,8 +17,12 @@ class DeliveryRabbitConfig {
     Declarables deliveryQueues(TopicExchange exchange) {
         Queue ready = QueueBuilder.durable("delivery.ready-for-pickup.queue").build();
         Queue cancelled = QueueBuilder.durable("delivery.order-cancelled.queue").build();
-        return new Declarables(ready, cancelled, BindingBuilder.bind(ready).to(exchange).with(Topology.ORDER_READY),
-                BindingBuilder.bind(cancelled).to(exchange).with(Topology.ORDER_CANCELLED));
+        return new Declarables(
+                ready,
+                cancelled,
+                BindingBuilder.bind(ready).to(exchange).with(Topology.ORDER_READY),
+                BindingBuilder.bind(cancelled).to(exchange).with(Topology.ORDER_CANCELLED)
+        );
     }
 }
 

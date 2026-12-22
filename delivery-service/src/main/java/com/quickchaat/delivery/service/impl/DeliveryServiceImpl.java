@@ -74,7 +74,11 @@ public class DeliveryServiceImpl implements DeliveryService {
 
     @Transactional(readOnly = true)
     public List<DeliveryResponse> myDeliveries(AuthUser user) {
-        return deliveryRepository.findByPartnerIdOrderByIdDesc(partner(user).getId()).stream().map(deliveryMapper::toResponse).toList();
+        return deliveryRepository
+                .findByPartnerIdOrderByIdDesc(partner(user).getId())
+                .stream()
+                .map(deliveryMapper::toResponse)
+                .toList();
     }
 
     // ---------- saga: OrderReadyForPickup -> create + assign ----------
@@ -100,7 +104,10 @@ public class DeliveryServiceImpl implements DeliveryService {
     }
 
     public void assignInternal(UUID orderId) {
-        tryAssign(deliveryRepository.findByOrderId(orderId).orElseThrow(() -> ApiException.notFound("Delivery not found")));
+        tryAssign(deliveryRepository
+                .findByOrderId(orderId)
+                .orElseThrow(() -> ApiException.notFound("Delivery not found"))
+        );
     }
 
     /**
@@ -135,7 +142,11 @@ public class DeliveryServiceImpl implements DeliveryService {
     }
 
     public double distance(DeliveryPartner deliveryPartner, Delivery delivery) {
-        if (deliveryPartner.getLatitude() == null || delivery.getPickupLat() == null || delivery.getPickupLng() == null) return Double.MAX_VALUE;
+        if (deliveryPartner.getLatitude() == null
+                || delivery.getPickupLat() == null
+                || delivery.getPickupLng() == null) {
+            return Double.MAX_VALUE;
+        }
         double dx = deliveryPartner.getLatitude() - delivery.getPickupLat(), dy = deliveryPartner.getLongitude() - delivery.getPickupLng();
         return dx * dx + dy * dy; // good enough for ranking at city scale
     }
@@ -154,7 +165,11 @@ public class DeliveryServiceImpl implements DeliveryService {
         expect(delivery, Delivery.Status.ACCEPTED);
         delivery.setStatus(Delivery.Status.PICKED_UP);
         touch(delivery);
-        eventPublisher.publish(Topology.ORDER_PICKED_UP, new Events.OrderPickedUp(delivery.getOrderId(), delivery.getCustomerId()));
+
+        eventPublisher.publish(Topology.ORDER_PICKED_UP,
+                new Events.OrderPickedUp(delivery.getOrderId(), delivery.getCustomerId())
+        );
+
         return deliveryMapper.toResponse(delivery);
     }
 
@@ -163,7 +178,11 @@ public class DeliveryServiceImpl implements DeliveryService {
         expect(delivery, Delivery.Status.PICKED_UP);
         delivery.setStatus(Delivery.Status.DELIVERED);
         touch(delivery);
-        eventPublisher.publish(Topology.ORDER_DELIVERED, new Events.OrderDelivered(delivery.getOrderId(), delivery.getCustomerId()));
+
+        eventPublisher.publish(Topology.ORDER_DELIVERED,
+                new Events.OrderDelivered(delivery.getOrderId(), delivery.getCustomerId())
+        );
+
         return deliveryMapper.toResponse(delivery);
     }
 

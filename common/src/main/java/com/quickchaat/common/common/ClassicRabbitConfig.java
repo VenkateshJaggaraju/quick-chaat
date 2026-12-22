@@ -30,7 +30,8 @@ public class ClassicRabbitConfig {
     }
 
     @Bean
-    RabbitTemplate rabbitTemplate(ConnectionFactory rabbitConnectionFactory, MessageConverter messageConverter) {
+    RabbitTemplate rabbitTemplate(ConnectionFactory rabbitConnectionFactory,
+                                  MessageConverter messageConverter) {
         RabbitTemplate template = new RabbitTemplate(rabbitConnectionFactory);
         template.setMessageConverter(messageConverter);
         return template;

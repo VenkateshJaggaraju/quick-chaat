@@ -14,9 +14,24 @@ spring:
       starttls.enable: true
   rabbitmq:
     host: ${RABBIT_HOST:localhost}
-    listener.simple: { default-requeue-rejected: false, retry: { enabled: true, max-attempts: 4, initial-interval: 1s, multiplier: 2 } }
+    listener.simple: {
+      default-requeue-rejected: false,
+      retry: {
+        enabled: true,
+        max-attempts: 4,
+        initial-interval: 1s,
+        multiplier: 2
+      }
+    }
   cloud.openfeign.circuitbreaker.enabled: true
+
 eureka:
   client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
   instance.prefer-ip-address: true
-resilience4j.circuitbreaker.configs.default: { sliding-window-size: 10, minimum-number-of-calls: 5, failure-rate-threshold: 50, wait-duration-in-open-state: 15s }
+
+resilience4j.circuitbreaker.configs.default: {
+  sliding-window-size: 10,
+  minimum-number-of-calls: 5,
+  failure-rate-threshold: 50,
+  wait-duration-in-open-state: 15s
+}

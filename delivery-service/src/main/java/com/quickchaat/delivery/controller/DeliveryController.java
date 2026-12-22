@@ -24,7 +24,8 @@ public class DeliveryController {
     @PostMapping("/api/delivery-partners/register")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize(PARTNER)
-    public PartnerResponse register(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody PartnerRequest request) {
+    public PartnerResponse register(@AuthenticationPrincipal AuthUser user,
+                                    @Valid @RequestBody PartnerRequest request) {
         return deliveryService.register(user, request);
     }
 
@@ -36,19 +37,22 @@ public class DeliveryController {
 
     @PutMapping("/api/delivery-partners/me")
     @PreAuthorize(PARTNER)
-    public PartnerResponse update(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody PartnerRequest request) {
+    public PartnerResponse update(@AuthenticationPrincipal AuthUser user,
+                                  @Valid @RequestBody PartnerRequest request) {
         return deliveryService.updateMe(user, request);
     }
 
     @PatchMapping("/api/delivery-partners/me/availability")
     @PreAuthorize(PARTNER)
-    public PartnerResponse availability(@AuthenticationPrincipal AuthUser user, @RequestBody AvailabilityRequest request) {
+    public PartnerResponse availability(@AuthenticationPrincipal AuthUser user,
+                                        @RequestBody AvailabilityRequest request) {
         return deliveryService.setAvailable(user, request.available());
     }
 
     @PatchMapping("/api/delivery-partners/me/location")
     @PreAuthorize(PARTNER)
-    public PartnerResponse location(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody LocationRequest request) {
+    public PartnerResponse location(@AuthenticationPrincipal AuthUser user,
+                                    @Valid @RequestBody LocationRequest request) {
         return deliveryService.setLocation(user, request);
     }
 
@@ -66,7 +70,8 @@ public class DeliveryController {
 
     @GetMapping("/api/deliveries/order/{orderId}")
     @PreAuthorize("isAuthenticated()")
-    public DeliveryResponse byOrder(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId) {
+    public DeliveryResponse byOrder(@AuthenticationPrincipal AuthUser user,
+                                    @PathVariable UUID orderId) {
         return deliveryService.byOrder(user, orderId);
     }
 
