@@ -16,13 +16,14 @@ public class RpcClient {
                      @Value("${quickchaat.rabbit.rpc-timeout-ms:5000}") long timeoutMillis) {
         this.rabbit = rabbit;
         this.timeoutMillis = timeoutMillis;
+        this.rabbit.setReplyTimeout(timeoutMillis);
     }
 
     public <T> T call(String queue, Object request, Class<T> responseType) {
         Object response = rabbit.convertSendAndReceive(queue, request, message -> {
             message.getMessageProperties().setHeader("x-quickchaat-rpc", true);
             return message;
-        }, timeoutMillis);
+        });
         if (response == null) throw new IllegalStateException("RabbitMQ RPC timed out for " + queue);
         if (!responseType.isInstance(response))
             throw new IllegalStateException("Unexpected RabbitMQ RPC response from " + queue);
