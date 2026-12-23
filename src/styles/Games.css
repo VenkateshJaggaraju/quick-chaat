@@ -1,0 +1,98 @@
+@reference "./index.css";
+
+.games-page, .games-player { @apply mx-auto max-w-6xl; }
+.games-page { @apply space-y-8; }
+.games-hero { @apply flex items-center justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-orange-700 via-orange-600 to-amber-500 p-8 text-white shadow-lg; }
+.games-eyebrow { @apply mb-2 text-xs font-bold uppercase tracking-[.2em] text-orange-200; }
+.games-hero h1 { @apply text-3xl font-bold tracking-tight; }
+.games-hero p:not(.games-eyebrow) { @apply mt-3 max-w-xl text-orange-50; }
+.games-hero-art { @apply relative text-7xl; }
+.games-hero-art span { @apply absolute -right-2 -top-4 text-3xl text-yellow-200; }
+.games-section-heading { @apply flex items-end justify-between; }
+.games-section-heading h2 { @apply text-2xl font-bold text-stone-900; }
+.games-section-heading p { @apply mt-1 text-sm text-stone-500; }
+.games-count, .games-score { @apply rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700; }
+.games-grid { @apply grid gap-5; }
+@media (width >= 48rem) { .games-grid { @apply grid-cols-2; } }
+.game-card { @apply flex min-h-52 items-center gap-5 rounded-3xl border border-stone-200 bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-xl; }
+.game-card--dragger { @apply hover:border-violet-300; }
+.game-card--counterfeit { @apply hover:border-emerald-300; }
+.game-card-icon { @apply flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-5xl; }
+.game-card--dragger .game-card-icon { @apply bg-violet-50; }
+.game-card--counterfeit .game-card-icon { @apply bg-emerald-50; }
+.game-card-copy { @apply flex flex-1 flex-col gap-1; }
+.game-card-copy strong { @apply text-xl text-stone-900; }
+.game-card-copy small { @apply text-xs font-semibold uppercase tracking-wide text-orange-600; }
+.game-card-copy span { @apply mt-2 text-sm leading-6 text-stone-500; }
+.game-card-arrow { @apply text-2xl text-stone-300 transition; }
+.game-card:hover .game-card-arrow { @apply translate-x-1 text-orange-600; }
+.games-player { @apply space-y-6; }
+.games-back { @apply text-sm font-semibold text-orange-600 hover:text-orange-800; }
+.games-player-heading { @apply flex items-start justify-between gap-4; }
+.games-player-heading h2 { @apply text-3xl font-bold text-stone-900; }
+.games-player-heading p:not(.games-eyebrow) { @apply mt-2 text-sm text-stone-500; }
+.dragger-layout, .memory-layout { @apply grid gap-6 rounded-3xl border border-stone-200 bg-white p-5 shadow-sm; }
+@media (width >= 48rem) { .dragger-layout, .memory-layout { @apply grid-cols-[minmax(0,2fr)_minmax(220px,1fr)] p-8; } }
+.dragger-board { @apply mx-auto grid aspect-square w-full max-w-lg grid-cols-3 gap-1 rounded-xl bg-stone-200 p-1; }
+.dragger-tile { @apply relative flex aspect-square cursor-grab items-center justify-center overflow-hidden rounded-lg border-2 border-white bg-gradient-to-br from-emerald-300 via-lime-200 to-orange-200 text-4xl shadow-sm transition hover:scale-[.98] active:cursor-grabbing; }
+.dragger-tile::after { content: ''; @apply absolute inset-0 bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,.7),transparent_18%),radial-gradient(circle_at_70%_70%,rgba(21,128,61,.18),transparent_32%)]; }
+.dragger-tile--1, .dragger-tile--4, .dragger-tile--7 { @apply bg-gradient-to-br from-green-200 via-emerald-300 to-lime-100; }
+.dragger-tile--2, .dragger-tile--5, .dragger-tile--8 { @apply bg-gradient-to-br from-amber-100 via-yellow-200 to-orange-300; }
+.dragger-tile--selected { @apply z-10 border-orange-500 ring-4 ring-orange-200; }
+.dragger-tile span { @apply relative z-10 drop-shadow-md; }
+.dragger-tip { @apply flex flex-col justify-center rounded-2xl bg-orange-50 p-6 text-orange-950; }
+.games-tip-icon { @apply mb-3 text-3xl text-orange-500; }
+.dragger-tip p, .counterfeit-message p { @apply mt-2 text-sm leading-6 text-stone-600; }
+.games-button { @apply mt-5 w-fit rounded-lg px-4 py-2 text-sm font-semibold; }
+.games-button--secondary { @apply border border-orange-200 bg-white text-orange-700 hover:bg-orange-100; }
+.memory-grid { @apply grid grid-cols-3 gap-3 sm:grid-cols-4; }
+.memory-card { @apply flex aspect-square items-center justify-center rounded-2xl border border-stone-200 bg-orange-50 text-3xl font-bold text-orange-700 transition hover:-translate-y-0.5 hover:border-orange-300; }
+.memory-card--open { @apply bg-white shadow-sm; }
+.memory-card--matched { @apply border-emerald-300 bg-emerald-50 text-emerald-700; }
+.word-game, .quick-challenge { @apply space-y-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm; }
+.word-scramble-letters { @apply flex flex-wrap gap-2; }
+.word-scramble-letters span { @apply flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-xl font-bold text-orange-800; }
+.word-answer-label { @apply block text-sm font-semibold text-stone-700; }
+.word-answer { @apply w-full max-w-sm rounded-xl border border-stone-300 px-3 py-2 text-base uppercase; }
+.word-notice { @apply text-sm font-semibold text-emerald-700; }
+.word-notice--error { @apply text-rose-600; }
+.quick-challenge-round { @apply inline-block rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-600; }
+.quick-challenge h3 { @apply text-xl font-bold text-stone-900; }
+.quick-challenge-options { @apply grid gap-3 sm:grid-cols-3; }
+.quick-option { @apply rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-left font-semibold text-stone-800 transition hover:border-orange-300 hover:bg-orange-50 disabled:cursor-default; }
+.quick-option--correct { @apply border-emerald-400 bg-emerald-100 text-emerald-900; }
+.quick-option--wrong { @apply border-rose-400 bg-rose-100 text-rose-900; }
+.quick-feedback { @apply flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-orange-50 p-4 text-orange-950; }
+.counterfeit-paintings { @apply grid gap-5 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm; }
+@media (width >= 48rem) { .counterfeit-paintings { @apply grid-cols-2 p-6; } }
+.painting-label { @apply mb-3 text-sm font-bold text-stone-500; }
+.painting { @apply relative aspect-[4/3] overflow-hidden rounded-xl border-4 border-stone-300 bg-gradient-to-b from-sky-300 via-amber-100 to-amber-700 shadow-inner; }
+.painting-sun { @apply absolute left-[12%] top-[12%] h-14 w-14 rounded-full bg-yellow-300 shadow-[0_0_30px_#fef08a]; }
+.painting-vase { @apply absolute left-[39%] top-[18%] z-10 flex h-28 w-20 items-center justify-center rounded-[45%_45%_20%_20%] bg-emerald-700 text-4xl shadow-lg; }
+.painting-fruit { @apply absolute z-20 text-3xl drop-shadow-md; }
+.painting-fruit--one { @apply left-[68%] top-[34%]; }
+.painting-fruit--two { @apply left-[23%] top-[54%]; }
+.painting-bowl { @apply absolute left-[38%] top-[55%] z-20 text-5xl drop-shadow-lg; }
+.painting-table { @apply absolute bottom-0 h-[34%] w-full bg-gradient-to-r from-amber-900 via-orange-800 to-amber-950; }
+.difference-marker { @apply absolute z-30 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-transparent bg-transparent text-xl font-bold text-white transition hover:border-white hover:bg-white/20; }
+.difference-marker--found { @apply border-2 border-emerald-300 bg-emerald-600/90; }
+.counterfeit-message { @apply rounded-2xl bg-amber-50 p-5 text-amber-950; }
+.counterfeit-message--success { @apply bg-emerald-50; }
+.counterfeit-message span { @apply mr-2 text-xl; }
+
+:root[data-theme='dark'] .games-section-heading h2,
+:root[data-theme='dark'] .games-player-heading h2,
+:root[data-theme='dark'] .game-card-copy strong,
+:root[data-theme='dark'] .quick-challenge h3 { color: #f5f5f4; }
+:root[data-theme='dark'] .game-card,
+:root[data-theme='dark'] .dragger-layout,
+:root[data-theme='dark'] .memory-layout,
+:root[data-theme='dark'] .word-game,
+:root[data-theme='dark'] .quick-challenge,
+:root[data-theme='dark'] .counterfeit-paintings { background: #292524; border-color: #57534e; }
+:root[data-theme='dark'] .games-section-heading p,
+:root[data-theme='dark'] .games-player-heading p:not(.games-eyebrow),
+:root[data-theme='dark'] .game-card-copy span,
+:root[data-theme='dark'] .dragger-tip p,
+:root[data-theme='dark'] .counterfeit-message p { color: #d6d3d1; }
+:root[data-theme='dark'] .quick-option { background: #1c1917; border-color: #44403c; color: #f5f5f4; }
