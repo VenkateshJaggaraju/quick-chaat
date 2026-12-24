@@ -1,7 +1,7 @@
 import '../../styles/RestaurantMenu.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
 import { menuApi } from '../../api/menu'
 import { ErrorNote, money } from '../../components/ui'
@@ -11,6 +11,7 @@ import type { MenuItem, Restaurant } from '../../types'
 export const RestaurantMenu = () => {
   const { id } = useParams()
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(0)
   const restaurantId = Number(id)
@@ -38,7 +39,10 @@ export const RestaurantMenu = () => {
         unitPrice: item.price,
         quantity: 1,
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cart'] }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['cart'] })
+      navigate('/cart')
+    },
   })
 
   return (
@@ -98,13 +102,12 @@ export const RestaurantMenu = () => {
                   <button
                     className="btn"
                     disabled={
-                      !item.available ||
                       addToCart.isPending ||
                       restaurant.data?.open === false
                     }
                     onClick={() => addToCart.mutate(item)}
                   >
-                    {item.available ? 'ADD' : 'Sold out'}
+                    ADD
                   </button>
                 </div>
               </li>
