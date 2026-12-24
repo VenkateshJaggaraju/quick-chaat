@@ -6,6 +6,9 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:5432/restaurant_db
     username: ${POSTGRES_USERNAME}
     password: ${POSTGRES_PASSWORD}
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
   jpa: {
     open-in-view: false,
     hibernate: {
