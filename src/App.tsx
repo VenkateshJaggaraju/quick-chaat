@@ -17,6 +17,7 @@ import { Home } from './pages/customer/Home'
 import { Restaurants } from './pages/customer/Restaurants'
 import { RestaurantMenu } from './pages/customer/RestaurantMenu'
 import { CartPage } from './pages/customer/CartPage'
+import { PaymentPage } from './pages/customer/PaymentPage'
 import { MyOrders } from './pages/customer/MyOrders'
 import { OrderTracking } from './pages/customer/OrderTracking'
 import { RestaurantOrders } from './pages/restaurant/RestaurantOrders'
@@ -137,6 +138,10 @@ const router = createBrowserRouter([
       { 
         path: '/cart', 
         element: <CartPage /> 
+      },
+      {
+        path: '/payment/:id',
+        element: <PaymentPage />
       },
       { 
         path: '/orders', 

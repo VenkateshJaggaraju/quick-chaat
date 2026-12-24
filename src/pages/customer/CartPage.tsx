@@ -39,7 +39,7 @@ export const CartPage = () => {
       ).data,
     onSuccess: (order) => {
       refreshCart()
-      navigate(`/orders/${order.id}`)
+      navigate(`/payment/${order.id}`)
     },
   })
 
