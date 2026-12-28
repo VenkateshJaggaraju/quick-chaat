@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
 import { ErrorNote, StatusBadge, money } from '../../components/ui'
+import { ReviewForm } from '../../components/ReviewForm'
 import type { Order, Payment, Tracking } from '../../types'
 
 const FLOW = [
@@ -125,6 +126,10 @@ export const OrderTracking = () => {
           </p>
         ))}
       </div>
+
+      {currentOrder.status === 'DELIVERED' && (
+        <ReviewForm orderId={currentOrder.id} />
+      )}
 
       <ErrorNote
         msg={
