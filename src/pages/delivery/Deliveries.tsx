@@ -50,7 +50,8 @@ export const Deliveries = () => {
   const deliveries = useQuery({
     queryKey: ['deliveries'],
     enabled: !!partner.data,
-    refetchInterval: 5000,
+    refetchInterval: (query) =>
+      query.state.status === 'error' ? false : 5000,
     queryFn: async () => (await api.get<Delivery[]>('/api/delivery-partners/me/deliveries')).data,
   })
 

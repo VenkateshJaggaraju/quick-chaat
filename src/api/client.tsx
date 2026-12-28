@@ -38,20 +38,31 @@ api.interceptors.request.use((config) => {
 
 // Share one in-flight refresh request between concurrent 401 responses.
 let refreshing: Promise<AuthResponse> | null = null
+let redirectingToLogin = false
+
+const clearInvalidSession = () => {
+  tokens.set(null)
+  if (!redirectingToLogin) {
+    redirectingToLogin = true
+    window.location.replace('/login')
+  }
+}
 
 api.interceptors.response.use(undefined, async (error: AxiosError) => {
   const originalRequest = error.config as
     | (InternalAxiosRequestConfig & { _retry?: boolean })
     | undefined
   const currentAuth = tokens.get()
-  const canRefresh =
+  const isUnauthorized =
     error.response?.status === 401 &&
-    originalRequest &&
-    !originalRequest._retry &&
-    currentAuth &&
-    !originalRequest.url?.includes('/api/auth/')
+    !originalRequest?.url?.includes('/api/auth/')
 
-  if (canRefresh && originalRequest && currentAuth) {
+  if (isUnauthorized && originalRequest?._retry) {
+    clearInvalidSession()
+    return Promise.reject(error)
+  }
+
+  if (isUnauthorized && originalRequest && currentAuth?.refreshToken) {
     originalRequest._retry = true
 
     try {
@@ -69,9 +80,10 @@ api.interceptors.response.use(undefined, async (error: AxiosError) => {
       tokens.set(nextAuth)
       return api(originalRequest)
     } catch {
-      tokens.set(null)
-      window.location.href = '/login'
+      clearInvalidSession()
     }
+  } else if (isUnauthorized) {
+    clearInvalidSession()
   }
 
   return Promise.reject(error)

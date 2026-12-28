@@ -44,7 +44,8 @@ export const Shell = ({ children }: { children: ReactNode }) => {
   const unread = useQuery({
     queryKey: ['unread'],
     enabled: !!user,
-    refetchInterval: 15000,
+    refetchInterval: (query) =>
+      query.state.status === 'error' ? false : 15000,
     queryFn: async () =>
       (
         await api.get<{ count: number }>('/api/notifications/unread-count')

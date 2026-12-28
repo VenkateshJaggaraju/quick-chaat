@@ -43,6 +43,7 @@ export const Restaurants = () => {
   const [showOwnerPrompt, setShowOwnerPrompt] = useState(false)
   const restaurants = useQuery({
     queryKey: ['restaurants', 'customer'],
+    enabled: user?.role === 'CUSTOMER',
     queryFn: async () => {
       const response = await api.get<unknown>('/api/restaurants/customer')
       return restaurantListFrom(response.data)
@@ -103,6 +104,9 @@ export const Restaurants = () => {
         </label>
       </header>
 
+      {user?.role !== 'CUSTOMER' ? (
+        <ErrorNote msg="Restaurant browsing is available to customer accounts." />
+      ) : null}
       <ErrorNote msg={restaurants.isError ? errorMessage(restaurants.error) : undefined} />
       {restaurants.isLoading ? <p className="restaurants-utility-11">Loading restaurants…</p> : null}
       {!restaurants.isLoading && !restaurants.isError && filtered.length === 0 ? (
