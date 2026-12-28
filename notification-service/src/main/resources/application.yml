@@ -2,7 +2,7 @@ server.port: 8088
 quickchaat.jwt.secret: ${JWT_SECRET}
 spring:
   application.name: notification-service
-  data.mongodb:
+  mongodb:
     uri: mongodb://${MONGO_HOST:localhost}:27017/notification_db
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}

@@ -12,7 +12,7 @@ import com.quickchaat.payment.dto.Dtos.PaymentResponse;
 import com.quickchaat.payment.dto.Dtos.WebhookRequest;
 import com.quickchaat.payment.mapper.PaymentMapper;
 import com.quickchaat.payment.model.Payment;
-import com.quickchaat.payment.model.Payment.Status;
+import com.quickchaat.payment.constants.PaymentStatus;
 import com.quickchaat.payment.repo.PaymentRepository;
 import com.quickchaat.payment.service.PaymentService;
 import java.time.Instant;
@@ -57,16 +57,16 @@ public class PaymentServiceImpl implements PaymentService {
     /** Repeated webhook or verify calls on a finished payment are no-ops. */
     @Override
     public Payment complete(Payment payment, boolean success, String providerRef) {
-        if (payment.getStatus() != Status.INITIATED) return payment;
+        if (payment.getStatus() != PaymentStatus.INITIATED) return payment;
 
         payment.setUpdatedAt(Instant.now());
         payment.setProviderRef(providerRef != null ? providerRef : "mock_" + UUID.randomUUID());
         if (success) {
-            payment.setStatus(Status.SUCCESS);
+            payment.setStatus(PaymentStatus.SUCCESS);
             eventPublisher.publish(Topology.PAYMENT_SUCCESS,
                     new Events.PaymentSuccessful(payment.getOrderId(), payment.getId()));
         } else {
-            payment.setStatus(Status.FAILED);
+            payment.setStatus(PaymentStatus.FAILED);
             payment.setFailureReason("Declined by provider");
             eventPublisher.publish(Topology.PAYMENT_FAILED,
                     new Events.PaymentFailed(payment.getOrderId(), payment.getFailureReason()));
@@ -84,12 +84,12 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     public PaymentResponse refund(UUID paymentId) {
         Payment payment = find(paymentId);
-        if (payment.getStatus() == Status.REFUNDED) return paymentMapper.toResponse(payment);
-        if (payment.getStatus() != Status.SUCCESS) {
+        if (payment.getStatus() == PaymentStatus.REFUNDED) return paymentMapper.toResponse(payment);
+        if (payment.getStatus() != PaymentStatus.SUCCESS) {
             throw ApiException.conflict("Only successful payments can be refunded");
         }
 
-        payment.setStatus(Status.REFUNDED);
+        payment.setStatus(PaymentStatus.REFUNDED);
         payment.setUpdatedAt(Instant.now());
         log.info("Refunded {} for order {}", payment.getAmount(), payment.getOrderId());
         return paymentMapper.toResponse(payment);
@@ -99,7 +99,7 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     public void refundForOrder(UUID orderId) {
         paymentRepository.findByOrderId(orderId)
-                .filter(payment -> payment.getStatus() == Status.SUCCESS)
+                .filter(payment -> payment.getStatus() == PaymentStatus.SUCCESS)
                 .ifPresent(payment -> refund(payment.getId()));
     }
 

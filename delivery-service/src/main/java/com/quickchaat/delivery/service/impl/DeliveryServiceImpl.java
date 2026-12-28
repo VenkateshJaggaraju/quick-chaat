@@ -1,5 +1,7 @@
 package com.quickchaat.delivery.service.impl;
 
+import com.quickchaat.delivery.constants.DeliveryStatus;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickchaat.common.common.*;
 import com.quickchaat.common.common.Events.*;
@@ -16,6 +18,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -37,6 +41,8 @@ public class DeliveryServiceImpl implements DeliveryService {
     private RestaurantClient restaurantClient;
     @Autowired
     private OrderClient orderClient;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     // ---------- partner profile ----------
     public PartnerResponse register(AuthUser user, PartnerRequest request) {
@@ -96,8 +102,8 @@ public class DeliveryServiceImpl implements DeliveryService {
      */
     public void onOrderCancelled(OrderCancelled event) {
         deliveryRepository.findByOrderId(event.orderId()).ifPresent(delivery -> {
-            if (delivery.getStatus() != Delivery.Status.DELIVERED) {
-                delivery.setStatus(Delivery.Status.CANCELLED);
+            if (delivery.getStatus() != DeliveryStatus.DELIVERED) {
+                delivery.setStatus(DeliveryStatus.CANCELLED);
                 touch(delivery);
             }
         });
@@ -115,7 +121,7 @@ public class DeliveryServiceImpl implements DeliveryService {
      */
     @Scheduled(fixedDelay = 10_000)
     public void assignPending() {
-        deliveryRepository.findByStatusOrderByIdAsc(Delivery.Status.UNASSIGNED).forEach(this::tryAssign);
+        deliveryRepository.findByStatusOrderByIdAsc(DeliveryStatus.UNASSIGNED).forEach(this::tryAssign);
     }
 
     /**
@@ -123,12 +129,12 @@ public class DeliveryServiceImpl implements DeliveryService {
      */
     private void tryAssign(Delivery delivery) {
 
-        if (delivery.getStatus() != Delivery.Status.UNASSIGNED) return;
+        // One assignment at a time (held until commit), then re-read the latest status.
+        partnerRepository.lockAssignment();
+        entityManager.refresh(delivery);
+        if (delivery.getStatus() != DeliveryStatus.UNASSIGNED) return;
 
         List<DeliveryPartner> free = new ArrayList<>(partnerRepository.findFree(delivery.getDeclinedPartnerId()));
-
-        if (free.isEmpty() && delivery.getDeclinedPartnerId() != null)
-            free = new ArrayList<>(partnerRepository.findFree(null)); // nobody else: allow the decliner
 
         if (free.isEmpty()) return;
 
@@ -136,7 +142,7 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         DeliveryPartner p = free.get(0);
         delivery.setPartnerId(p.getId());
-        delivery.setStatus(Delivery.Status.ASSIGNED);
+        delivery.setStatus(DeliveryStatus.ASSIGNED);
         touch(delivery);
         eventPublisher.publish(Topology.DELIVERY_ASSIGNED, new Events.DeliveryAssigned(delivery.getOrderId(), delivery.getCustomerId(), delivery.getId(), p.getId()));
     }
@@ -154,16 +160,16 @@ public class DeliveryServiceImpl implements DeliveryService {
     // ---------- partner actions ----------
     public DeliveryResponse accept(AuthUser user, Long id) {
         Delivery delivery = mine(user, id);
-        expect(delivery, Delivery.Status.ASSIGNED);
-        delivery.setStatus(Delivery.Status.ACCEPTED);
+        expect(delivery, DeliveryStatus.ASSIGNED);
+        delivery.setStatus(DeliveryStatus.ACCEPTED);
         touch(delivery);
         return deliveryMapper.toResponse(delivery);
     }
 
     public DeliveryResponse pickup(AuthUser user, Long id) {
         Delivery delivery = mine(user, id);
-        expect(delivery, Delivery.Status.ACCEPTED);
-        delivery.setStatus(Delivery.Status.PICKED_UP);
+        expect(delivery, DeliveryStatus.ACCEPTED);
+        delivery.setStatus(DeliveryStatus.PICKED_UP);
         touch(delivery);
 
         eventPublisher.publish(Topology.ORDER_PICKED_UP,
@@ -175,8 +181,8 @@ public class DeliveryServiceImpl implements DeliveryService {
 
     public DeliveryResponse complete(AuthUser user, Long id) {
         Delivery delivery = mine(user, id);
-        expect(delivery, Delivery.Status.PICKED_UP);
-        delivery.setStatus(Delivery.Status.DELIVERED);
+        expect(delivery, DeliveryStatus.PICKED_UP);
+        delivery.setStatus(DeliveryStatus.DELIVERED);
         touch(delivery);
 
         eventPublisher.publish(Topology.ORDER_DELIVERED,
@@ -191,11 +197,11 @@ public class DeliveryServiceImpl implements DeliveryService {
      */
     public DeliveryResponse cancel(AuthUser user, Long id) {
         Delivery delivery = mine(user, id);
-        if (delivery.getStatus() != Delivery.Status.ASSIGNED && delivery.getStatus() != Delivery.Status.ACCEPTED)
+        if (delivery.getStatus() != DeliveryStatus.ASSIGNED && delivery.getStatus() != DeliveryStatus.ACCEPTED)
             throw ApiException.conflict("Cannot cancel after pickup");
         delivery.setDeclinedPartnerId(delivery.getPartnerId());
         delivery.setPartnerId(null);
-        delivery.setStatus(Delivery.Status.UNASSIGNED);
+        delivery.setStatus(DeliveryStatus.UNASSIGNED);
         touch(delivery);
         return deliveryMapper.toResponse(delivery);
     }
@@ -238,7 +244,7 @@ public class DeliveryServiceImpl implements DeliveryService {
         return delivery;
     }
 
-    private void expect(Delivery delivery, Delivery.Status s) {
+    private void expect(Delivery delivery, DeliveryStatus s) {
         if (delivery.getStatus() != s) throw ApiException.conflict("Delivery is " + delivery.getStatus() + ", expected " + s);
     }
 
@@ -250,14 +256,15 @@ public class DeliveryServiceImpl implements DeliveryService {
         if ("ADMIN".equals(user.role())) return;
         if ("CUSTOMER".equals(user.role()) && delivery.getCustomerId().equals(user.id())) return;
         if ("DELIVERY_PARTNER".equals(user.role()) && partnerRepository
-                                                                    .findByUserId(user.id())
-                                                                    .map(deliveryPartner -> deliveryPartner.getId().equals(delivery.getPartnerId()))
-                                                                    .orElse(false)
+                .findByUserId(user.id())
+                .map(deliveryPartner -> deliveryPartner.getId().equals(delivery.getPartnerId()))
+                .orElse(false)
         ){
             return;
         }
-        if ("RESTAURANT_OWNER".equals(user.role()))
-            return; // TODO: verify ownership of d.restaurantId via Restaurant Service
+        if ("RESTAURANT_OWNER".equals(user.role())
+                && user.id().equals(restaurantClient.info(delivery.getRestaurantId()).ownerId()))
+            return;
         throw ApiException.forbidden("Not allowed");
     }
 }

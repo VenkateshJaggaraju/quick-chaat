@@ -5,7 +5,7 @@ import com.quickchaat.restaurant.specification.RestaurantSpecs;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickchaat.common.common.*;
 import com.quickchaat.restaurant.model.Restaurant;
-import com.quickchaat.restaurant.model.Restaurant.Approval;
+import com.quickchaat.restaurant.constants.RestaurantApproval;
 import com.quickchaat.restaurant.dto.Dtos.*;
 import com.quickchaat.restaurant.mapper.RestaurantMapper;
 import com.quickchaat.restaurant.repo.*;
@@ -41,7 +41,7 @@ public class RestaurantServiceImpl implements RestaurantService {
         Restaurant r = restaurantMapper.toEntity(request);
         if (admin(user)) {
             r.setOwnerId(request.ownerId() != null ? request.ownerId() : user.id());
-            r.setApprovalStatus(Approval.APPROVED);
+            r.setApprovalStatus(RestaurantApproval.APPROVED);
         } // admin-created restaurants skip review
         else r.setOwnerId(user.id());
         return restaurantMapper.toResponse(restaurantRepository.save(r));
@@ -57,7 +57,7 @@ public class RestaurantServiceImpl implements RestaurantService {
     public RestaurantResponse setOpen(AuthUser user, Long id, boolean open) {
         Restaurant restaurant = find(id);
         if (!restaurant.getOwnerId().equals(user.id())) throw ApiException.forbidden("Not your restaurant");
-        if (open && restaurant.getApprovalStatus() != Approval.APPROVED)
+        if (open && restaurant.getApprovalStatus() != RestaurantApproval.APPROVED)
             throw ApiException.conflict("Restaurant is not approved yet");
         restaurant.setOpen(open);
         return restaurantMapper.toResponse(restaurant);
@@ -65,7 +65,7 @@ public class RestaurantServiceImpl implements RestaurantService {
 
     public RestaurantResponse review(Long id, boolean approved, String reason) {
         Restaurant restaurant = find(id);
-        restaurant.setApprovalStatus(approved ? Approval.APPROVED : Approval.REJECTED);
+        restaurant.setApprovalStatus(approved ? RestaurantApproval.APPROVED : RestaurantApproval.REJECTED);
         restaurant.setRejectionReason(approved ? null : reason);
         if (!approved) restaurant.setOpen(false);
         return restaurantMapper.toResponse(restaurant);
@@ -85,8 +85,8 @@ public class RestaurantServiceImpl implements RestaurantService {
      * Public callers only ever see approved restaurants; admins can filter by any approval state.
      */
     @Transactional(readOnly = true)
-    public PageResponse<RestaurantResponse> search(AuthUser caller, String q, String cuisine, Boolean open, Approval approval, Pageable pageable) {
-        Approval effective = admin(caller) ? approval : Approval.APPROVED;
+    public PageResponse<RestaurantResponse> search(AuthUser caller, String q, String cuisine, Boolean open, RestaurantApproval approval, Pageable pageable) {
+        RestaurantApproval effective = admin(caller) ? approval : RestaurantApproval.APPROVED;
         return PageResponse.of(restaurantRepository.findAll(RestaurantSpecs.search(q, cuisine, open, effective), pageable).map(restaurantMapper::toResponse));
     }
 
@@ -101,7 +101,7 @@ public class RestaurantServiceImpl implements RestaurantService {
     @Transactional(readOnly = true)
     public RestaurantInfo info(Long id) {
         Restaurant restaurant = find(id);
-        return new RestaurantInfo(restaurant.getId(), restaurant.getOwnerId(), restaurant.getName(), restaurant.isOpen(), restaurant.getApprovalStatus() == Approval.APPROVED);
+        return new RestaurantInfo(restaurant.getId(), restaurant.getOwnerId(), restaurant.getName(), restaurant.isOpen(), restaurant.getApprovalStatus() == RestaurantApproval.APPROVED);
     }
 
     @Transactional(readOnly = true)

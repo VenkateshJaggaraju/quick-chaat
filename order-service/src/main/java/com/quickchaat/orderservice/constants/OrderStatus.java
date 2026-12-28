@@ -1,4 +1,4 @@
-package com.quickchaat.orderservice.constant;
+package com.quickchaat.orderservice.constants;
 
 import java.util.Set;
 

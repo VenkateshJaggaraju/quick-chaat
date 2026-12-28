@@ -1,5 +1,7 @@
 package com.quickchaat.menu.model;
 
+import com.quickchaat.menu.constants.QuantityUnit;
+
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

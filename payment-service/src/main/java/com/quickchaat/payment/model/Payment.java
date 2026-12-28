@@ -1,5 +1,7 @@
 package com.quickchaat.payment.model;
 
+import com.quickchaat.payment.constants.PaymentStatus;
+
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -16,8 +18,6 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Payment {
-    public enum Status {INITIATED, SUCCESS, FAILED, REFUNDED}
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
@@ -29,7 +29,7 @@ public class Payment {
     private BigDecimal amount;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Status status = Status.INITIATED;
+    private PaymentStatus status = PaymentStatus.INITIATED;
     @Column(name = "provider_ref")
     private String providerRef;
     @Column(name = "failure_reason")

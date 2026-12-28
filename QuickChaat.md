@@ -1,5 +1,8 @@
 1. The OTP value is stored directly in Redis, and it is deleting the OTP after returning the status SUCCESS.                  But POST /api/auth/register returns 202 Accepted, the OTP should still be in Redis for up to 10 minutes.
 
+   If Redis is running locally with the default port, open a terminal and run:
+   redis-cli
+
    GET registration:otp:user@example.com
    GET pwd-reset:otp:user@example.com
    TTL registration:otp:user@example.com
@@ -11,7 +14,6 @@
    redis-cli
 
    Then, using the customer ID:
-   redis-cli
    HGETALL cart:<customerId>
    HLEN cart:<customerId>
 
@@ -36,3 +38,16 @@
    -- spring.datasource.hikari.minimum-idle=1
             {OR}
    ALTER SYSTEM SET max_connections = 200;
+
+4. MongoDB: feature-ai-service stores feature records in feature_records. notification-service stores notifications and user preferences, payment-related.
+   
+   MongoDB compass(terminal not GUI)
+
+[//]: # (   mongosh "mongodb://localhost:27017/notification_db") 
+   mongosh
+   show collections           --> to find the collections
+   use collection_name        --> switch into particular collection
+   show dbs                   --> to find the dbs
+   use db_name                --> switch into particular db
+   db.collection_name.find()  --> to get Documents
+   db.collection_name.help() etc

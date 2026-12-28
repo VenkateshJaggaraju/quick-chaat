@@ -1,5 +1,7 @@
 package com.quickchaat.restaurant.model;
 
+import com.quickchaat.restaurant.constants.RestaurantApproval;
+
 import jakarta.persistence.*;
 
 import java.time.Instant;
@@ -14,8 +16,6 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Restaurant {
-    public enum Approval {PENDING, APPROVED, REJECTED}
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,7 +32,7 @@ public class Restaurant {
     private boolean open;
     @Enumerated(EnumType.STRING)
     @Column(name = "approval_status", nullable = false)
-    private Approval approvalStatus = Approval.PENDING;
+    private RestaurantApproval approvalStatus = RestaurantApproval.PENDING;
     @Column(name = "rejection_reason")
     private String rejectionReason;
     @Column(name = "created_at")

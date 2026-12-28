@@ -4,8 +4,6 @@ import com.quickchaat.delivery.model.Delivery;
 import com.quickchaat.delivery.model.DeliveryPartner;
 import com.quickchaat.delivery.dto.Dtos.*;
 import com.quickchaat.common.common.Events.OrderReadyForPickup;
-import com.quickchaat.delivery.client.Clients.DeliveryDetails;
-import com.quickchaat.delivery.client.Clients.Location;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.BeanMapping;

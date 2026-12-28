@@ -3,9 +3,8 @@ server:
 spring:
   application:
     name: feature-service
-  data:
-    mongodb:
-      uri: ${MONGODB_URI:mongodb://${MONGO_HOST:localhost}:27017/quickchaat_features}
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://${MONGO_HOST:localhost}:27017/quickchaat_features}
   cloud:
     discovery:
       enabled: true

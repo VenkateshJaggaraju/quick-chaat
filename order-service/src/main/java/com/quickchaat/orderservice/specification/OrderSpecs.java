@@ -1,6 +1,6 @@
 package com.quickchaat.orderservice.specification;
 
-import com.quickchaat.orderservice.constant.OrderStatus;
+import com.quickchaat.orderservice.constants.OrderStatus;
 import com.quickchaat.orderservice.model.Order;
 import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;

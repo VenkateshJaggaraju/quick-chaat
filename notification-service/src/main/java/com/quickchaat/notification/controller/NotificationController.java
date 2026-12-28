@@ -1,6 +1,5 @@
 package com.quickchaat.notification.controller;
 
-import com.quickchaat.notification.dto.Dtos;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickchaat.common.common.AuthUser;
 import com.quickchaat.common.common.PageResponse;

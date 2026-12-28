@@ -1,6 +1,6 @@
 package com.quickchaat.orderservice.model;
 
-import com.quickchaat.orderservice.constant.OrderStatus;
+import com.quickchaat.orderservice.constants.OrderStatus;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

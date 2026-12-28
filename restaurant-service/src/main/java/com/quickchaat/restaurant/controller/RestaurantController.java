@@ -3,7 +3,7 @@ package com.quickchaat.restaurant.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickchaat.common.common.AuthUser;
 import com.quickchaat.common.common.PageResponse;
-import com.quickchaat.restaurant.model.Restaurant.Approval;
+import com.quickchaat.restaurant.constants.RestaurantApproval;
 import com.quickchaat.restaurant.dto.Dtos.*;
 import com.quickchaat.restaurant.service.RestaurantService;
 import jakarta.validation.Valid;

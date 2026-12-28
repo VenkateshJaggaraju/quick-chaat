@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -24,23 +23,6 @@ public final class Clients {
     private static final Logger log = LoggerFactory.getLogger(Clients.class);
 
     private Clients(){
-    }
-
-    public record RestaurantInfo(Long id,
-                                 Long ownerId,
-                                 String name,
-                                 boolean open,
-                                 boolean approved){
-    }
-
-    public record ValidateRequest(Long restaurantId,
-                                  List<Long> menuItemIds){
-    }
-
-    public record ValidatedItem(Long menuItemId,
-                                String name,
-                                BigDecimal price,
-                                boolean available){
     }
 
     @FeignClient(name = "restaurant-service", fallbackFactory = RestaurantFallbackFactory.class)

@@ -1,5 +1,7 @@
 package com.quickchaat.delivery.model;
 
+import com.quickchaat.delivery.constants.DeliveryStatus;
+
 import jakarta.persistence.*;
 
 import java.time.Instant;
@@ -15,14 +17,6 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Delivery {
-    public enum Status {
-        UNASSIGNED, ASSIGNED, ACCEPTED, PICKED_UP, DELIVERED, CANCELLED;
-
-        public boolean active() {
-            return this == ASSIGNED || this == ACCEPTED || this == PICKED_UP;
-        }
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -38,7 +32,7 @@ public class Delivery {
     private Long declinedPartnerId;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Status status = Status.UNASSIGNED;
+    private DeliveryStatus status = DeliveryStatus.UNASSIGNED;
     @Column(name = "pickup_address")
     private String pickupAddress;
     @Column(name = "drop_address")

@@ -1,17 +1,11 @@
-package com.quickchaat.menu.model;
+package com.quickchaat.menu.constants;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
-
 import java.util.Locale;
 
 /** Unit used to describe the menu item's available stock quantity. */
 public enum QuantityUnit {
-    serving,
-    piece,
-    g,
-    kg,
-    ml,
-    l;
+    serving, piece, g, kg, ml, l;
 
     @JsonCreator
     public static QuantityUnit fromJson(String value) {

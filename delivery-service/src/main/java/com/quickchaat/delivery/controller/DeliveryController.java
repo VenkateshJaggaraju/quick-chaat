@@ -106,6 +106,7 @@ public class DeliveryController {
     }
 
     @PostMapping("/internal/deliveries/{orderId}/assign")
+    @PreAuthorize("hasRole('ADMIN')")
     public void assign(@PathVariable UUID orderId) {
         deliveryService.assignInternal(orderId);
     }

@@ -3,7 +3,7 @@ package com.quickchaat.notification.service.impl;
 import com.quickchaat.common.common.ApiException;
 import com.quickchaat.common.common.PageResponse;
 import com.quickchaat.notification.client.UserClient;
-import com.quickchaat.notification.client.UserClient.UserInfo;
+import com.quickchaat.notification.dto.Dtos.UserInfo;
 import com.quickchaat.notification.dto.Dtos.NotificationResponse;
 import com.quickchaat.notification.dto.Dtos.PreferencesResponse;
 import com.quickchaat.notification.mapper.NotificationMapper;

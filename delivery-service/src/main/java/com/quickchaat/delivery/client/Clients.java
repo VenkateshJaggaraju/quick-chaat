@@ -1,6 +1,9 @@
 package com.quickchaat.delivery.client;
 
 import com.quickchaat.common.common.ApiException;
+import com.quickchaat.delivery.dto.Dtos.Location;
+import com.quickchaat.delivery.dto.Dtos.RestaurantInfo;
+import com.quickchaat.delivery.dto.Dtos.DeliveryDetails;
 
 import java.util.UUID;
 
@@ -14,17 +17,13 @@ public final class Clients {
     private Clients() {
     }
 
-    public record Location(Long id, String name, String address, Double latitude, Double longitude) {
-    }
-
-    public record DeliveryDetails(UUID orderId, Long customerId, Long restaurantId,
-                                  String deliveryAddress) {
-    }
-
     @FeignClient(name = "restaurant-service", fallback = RestaurantFallback.class)
     public interface RestaurantClient {
         @GetMapping("/internal/restaurants/{id}/location")
         Location location(@PathVariable Long id);
+
+        @GetMapping("/internal/restaurants/{id}")
+        RestaurantInfo info(@PathVariable Long id);
     }
 
     @FeignClient(name = "order-service", fallback = OrderFallback.class)
@@ -36,6 +35,10 @@ public final class Clients {
     @Component
     static class RestaurantFallback implements RestaurantClient {
         public Location location(Long id) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Restaurant service unavailable");
+        }
+
+        public RestaurantInfo info(Long id) {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Restaurant service unavailable");
         }
     }

@@ -1,6 +1,7 @@
 package com.quickchaat.menu.client;
 
 import com.quickchaat.common.common.ApiException;
+import com.quickchaat.menu.dto.Dtos.RestaurantInfo;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -12,9 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
         configuration = RestaurantFeignConfig.class
 )
 public interface RestaurantClient {
-    record RestaurantInfo(Long id, Long ownerId, String name, boolean open, boolean approved) {
-    }
-
     @GetMapping("/internal/restaurants/{id}")
     RestaurantInfo get(@PathVariable Long id);
 

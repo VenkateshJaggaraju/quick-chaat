@@ -2,7 +2,7 @@ package com.quickchaat.orderservice.controller;
 
 import com.quickchaat.common.common.AuthUser;
 import com.quickchaat.common.common.PageResponse;
-import com.quickchaat.orderservice.constant.OrderStatus;
+import com.quickchaat.orderservice.constants.OrderStatus;
 import com.quickchaat.orderservice.dto.Dtos.*;
 import com.quickchaat.orderservice.service.OrderService;
 import jakarta.validation.Valid;

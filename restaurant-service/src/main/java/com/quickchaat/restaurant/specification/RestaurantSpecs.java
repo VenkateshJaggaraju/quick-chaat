@@ -1,7 +1,7 @@
 package com.quickchaat.restaurant.specification;
 
 import com.quickchaat.restaurant.model.Restaurant;
-import com.quickchaat.restaurant.model.Restaurant.Approval;
+import com.quickchaat.restaurant.constants.RestaurantApproval;
 import jakarta.persistence.criteria.Predicate;
 
 import java.util.ArrayList;
@@ -13,7 +13,7 @@ public final class RestaurantSpecs {
     private RestaurantSpecs() {
     }
 
-    public static Specification<Restaurant> search(String q, String cuisine, Boolean open, Approval approval) {
+    public static Specification<Restaurant> search(String q, String cuisine, Boolean open, RestaurantApproval approval) {
         return (root, cq, cb) -> {
             List<Predicate> p = new ArrayList<>();
             if (q != null && !q.isBlank()) {
@@ -33,6 +33,6 @@ public final class RestaurantSpecs {
      */
     public static Specification<Restaurant> inBox(double minLat, double maxLat, double minLng, double maxLng) {
         return (root, cq, cb) -> cb.and(cb.between(root.get("latitude"), minLat, maxLat), cb.between(root.get("longitude"), minLng, maxLng),
-                cb.equal(root.get("approvalStatus"), Approval.APPROVED));
+                cb.equal(root.get("approvalStatus"), RestaurantApproval.APPROVED));
     }
 }

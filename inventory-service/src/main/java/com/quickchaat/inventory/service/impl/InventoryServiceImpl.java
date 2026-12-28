@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.quickchaat.common.common.*;
 import com.quickchaat.common.common.Events.*;
 import com.quickchaat.inventory.model.*;
-import com.quickchaat.inventory.model.Reservation.Status;
+import com.quickchaat.inventory.constants.ReservationStatus;
 import com.quickchaat.inventory.dto.Dtos.*;
 import com.quickchaat.inventory.mapper.InventoryMapper;
 import com.quickchaat.inventory.repo.*;
@@ -116,12 +116,12 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     private void confirm(Reservation reservation) {
-        if (reservation.getStatus() != Status.RESERVED) return;
+        if (reservation.getStatus() != ReservationStatus.RESERVED) return;
         for (var lockLine : lockLines(reservation)) {
             lockLine.stock().setReserved(lockLine.stock().getReserved() - lockLine.qty());
             lockLine.stock().setQuantity(lockLine.stock().getQuantity() - lockLine.qty());
         }
-        reservation.setStatus(Status.CONFIRMED);
+        reservation.setStatus(ReservationStatus.CONFIRMED);
     }
 
     /**
@@ -136,15 +136,15 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     private void release(Reservation reservation) {
-        if (reservation.getStatus() == Status.RELEASED) return;
-        if (reservation.getStatus() == Status.RESERVED) {
+        if (reservation.getStatus() == ReservationStatus.RELEASED) return;
+        if (reservation.getStatus() == ReservationStatus.RESERVED) {
             for (var lockLine : lockLines(reservation)){
                 lockLine.stock().setReserved(lockLine.stock().getReserved() - lockLine.qty());
             }
         }
         else for (var lockLine : lockLines(reservation))
             lockLine.stock().setQuantity(lockLine.stock().getQuantity() + lockLine.qty()); // already confirmed: restore stock
-        reservation.setStatus(Status.RELEASED);
+        reservation.setStatus(ReservationStatus.RELEASED);
     }
 
     public void handleOrderCreated(OrderCreated event) {

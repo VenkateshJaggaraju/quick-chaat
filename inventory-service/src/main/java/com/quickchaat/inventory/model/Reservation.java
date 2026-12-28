@@ -1,5 +1,7 @@
 package com.quickchaat.inventory.model;
 
+import com.quickchaat.inventory.constants.ReservationStatus;
+
 import jakarta.persistence.*;
 
 import java.time.Instant;
@@ -17,15 +19,13 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Reservation {
-    public enum Status {RESERVED, CONFIRMED, RELEASED}
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(name = "order_id", nullable = false, unique = true)
     private UUID orderId;
     @Enumerated(EnumType.STRING)
-    private Status status = Status.RESERVED;
+    private ReservationStatus status = ReservationStatus.RESERVED;
     @Column(name = "created_at")
     private Instant createdAt = Instant.now();
     @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL, orphanRemoval = true)

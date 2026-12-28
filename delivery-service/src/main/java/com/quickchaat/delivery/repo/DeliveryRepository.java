@@ -1,7 +1,7 @@
 package com.quickchaat.delivery.repo;
 
 import com.quickchaat.delivery.model.Delivery;
-import com.quickchaat.delivery.model.Delivery.Status;
+import com.quickchaat.delivery.constants.DeliveryStatus;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,5 +14,5 @@ public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
 
     List<Delivery> findByPartnerIdOrderByIdDesc(Long partnerId);
 
-    List<Delivery> findByStatusOrderByIdAsc(Status status);
+    List<Delivery> findByStatusOrderByIdAsc(DeliveryStatus status);
 }
