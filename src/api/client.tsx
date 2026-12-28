@@ -3,7 +3,7 @@ import type { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import type { AuthResponse } from '../types'
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080',
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://192.168.54.183:8080',
 })
 
 const AUTH_STORAGE_KEY = 'qb.auth'
