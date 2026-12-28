@@ -11,10 +11,11 @@
    redis-cli
 
    Then, using the customer ID:
+   redis-cli
    HGETALL cart:<customerId>
    HLEN cart:<customerId>
 
-3. Important to increase Postgres max. Connections    
+3. Important setup to increase Postgres max. Connections    
 
    SHOW max_connections;           
 

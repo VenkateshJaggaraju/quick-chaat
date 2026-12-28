@@ -10,19 +10,16 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
-//CAUTION
-//File removed
-//common/src/main/java/com/quickchaat/common/HeaderAuthFilter.java
-//This was the old filter that authenticated requests using Gateway-forwarded X-User-Id and X-User-Role headers.
-
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
     @Bean
     @Order(2)
-    SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            QuickChaatJwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            QuickChaatJwtAuthenticationConverter jwtAuthenticationConverter
+    ) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
@@ -32,14 +29,32 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**")
                         .permitAll()
 
-                        .requestMatchers("/internal/notifications/email")
+                        // Service-to-service endpoints called by Feign clients.
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/internal/restaurants/**",
+                                "/internal/orders/**",
+                                "/internal/users/**"
+                        )
+                        .permitAll()
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/internal/deliveries/**",
+                                "/internal/inventory/reservations/**",
+                                "/internal/menu-items/validate",
+                                "/internal/notifications/**",
+                                "/internal/payments/initiate"
+                        )
                         .permitAll()
 
                         .requestMatchers("/api/payments/webhooks/**")
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/api/restaurants/**",
-                                "/api/menu-items/**")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/restaurants/**",
+                                "/api/menu-items/**"
+                        )
                         .permitAll()
 
                         .anyRequest()

@@ -2,6 +2,9 @@ package com.quickchaat.orderservice.client;
 
 import com.quickchaat.common.common.ApiException;
 import com.quickchaat.orderservice.dto.Dtos.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -17,6 +20,8 @@ import java.util.List;
  * Synchronous calls only where an immediate answer is required. Everything else goes through RabbitMQ.
  */
 public final class Clients {
+
+    private static final Logger log = LoggerFactory.getLogger(Clients.class);
 
     private Clients(){
     }
@@ -38,7 +43,7 @@ public final class Clients {
                                 boolean available){
     }
 
-    @FeignClient(name = "restaurant-service", fallback = RestaurantFallback.class)
+    @FeignClient(name = "restaurant-service", fallbackFactory = RestaurantFallbackFactory.class)
     public interface RestaurantClient {
         @GetMapping("/internal/restaurants/{id}")
         RestaurantInfo get(@PathVariable Long id);
@@ -57,12 +62,15 @@ public final class Clients {
     }
 
     @Component
-    static class RestaurantFallback implements RestaurantClient {
+    static class RestaurantFallbackFactory implements FallbackFactory<RestaurantClient> {
 
         @Override
-        public RestaurantInfo get(Long id) {
-            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
-                    "Restaurant service unavailable");
+        public RestaurantClient create(Throwable cause) {
+            return id -> {
+                log.error("Restaurant Feign call failed for restaurantId={}", id, cause);
+                throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                        "Restaurant service unavailable");
+            };
         }
     }
 

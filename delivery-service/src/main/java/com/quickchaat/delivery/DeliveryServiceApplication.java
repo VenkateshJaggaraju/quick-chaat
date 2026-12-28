@@ -10,6 +10,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class DeliveryServiceApplication {
     public static void main(String[] args) {
+        System.out.println("***********************************************************************");
+        System.out.println("POSTGRES_URL=[" + System.getenv("POSTGRES_URL") + "]");
+        System.out.println("***********************************************************************");
         SpringApplication.run(DeliveryServiceApplication.class, args);
     }
 }

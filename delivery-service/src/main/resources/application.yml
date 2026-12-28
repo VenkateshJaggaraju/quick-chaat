@@ -3,7 +3,7 @@ quickchaat.jwt.secret: ${JWT_SECRET}
 spring:
   application.name: delivery-service
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:5432/delivery_db
+    url: ${POSTGRES_URL}
     username: ${POSTGRES_USERNAME}
     password: ${POSTGRES_PASSWORD}
     hikari:

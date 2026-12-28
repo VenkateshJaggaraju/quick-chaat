@@ -33,7 +33,7 @@ spring:
     host: "${RABBIT_HOST:localhost}"
   }
 
-  cloud.openfeign.circuitbreaker.enabled: true
+  cloud.openfeign.circuitbreaker.enabled: false
 
 eureka:
   client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
@@ -47,9 +47,13 @@ resilience4j:
         minimum-number-of-calls: 5
         failure-rate-threshold: 50
         wait-duration-in-open-state: 15s
-  timelimiter.configs.default.timeout-duration: 3s
+  timelimiter.configs.default.timeout-duration: 10s
 
 quickchaat:
   order:
     # false = validate restaurant + menu prices via Feign. Set true only to run order-service without them.
     skip-remote-validation: false
+
+---
+spring.cloud.openfeign.client.config.default.logger-level: basic
+logging.level.com.quickchaat.orderservice.client: DEBUG
