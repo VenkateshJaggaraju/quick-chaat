@@ -60,6 +60,17 @@ function AnyRole() {
   )
 }
 
+function OrdersRoute() {
+  const { user } = useAuth()
+
+  if (!user) return <Navigate to="/login" replace />
+  if (user.role !== 'CUSTOMER' && user.role !== 'DELIVERY_PARTNER') {
+    return <Navigate to={homeFor(user.role)} replace />
+  }
+
+  return <Shell><MyOrders /></Shell>
+}
+
 function PublicHome() {
   return (
     <Shell>
@@ -144,15 +155,12 @@ const router = createBrowserRouter([
         element: <PaymentPage />
       },
       { 
-        path: '/orders', 
-        element: <MyOrders /> 
-      },
-      { 
         path: '/orders/:id', 
-        element: <OrderTracking /> 
+        element: <OrderTracking />
       },
     ],
   },
+  { path: '/orders', element: <OrdersRoute /> },
   {
     path: '/restaurant',
     element: <Guard role="RESTAURANT_OWNER" />,

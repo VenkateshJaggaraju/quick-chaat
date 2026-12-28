@@ -133,4 +133,5 @@ export interface Delivery {
   status: string
   pickupAddress?: string
   dropAddress?: string
+  createdAt?: string
 }
