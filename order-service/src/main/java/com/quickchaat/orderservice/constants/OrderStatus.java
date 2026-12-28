@@ -26,7 +26,7 @@ public enum OrderStatus {
                 .contains(this);
     }
 
-    /** Money has been captured in these states, so cancelling needs a compensating refund. */
+    /** Money has been captured in these states, so cancelling needs a compensating refund.. */
     public boolean isPaid(){
         return this == CONFIRMED || this == ACCEPTED;
     }
