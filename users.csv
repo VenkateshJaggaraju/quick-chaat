@@ -1,0 +1,6 @@
+"id","email","password_hash","full_name","phone","role","active","created_at"
+1,"admin@quickbite.com","$2a$10$3T6Y748ndJ41jmGiIVsTd.1FHpVt3e0nh/56fAnPOmOAKn41IU4Py","Platform Admin",NULL,"ADMIN",True,"2026-12-11 15:43:38.824826+05:30"
+4,"jaggarajuvenkateswararaju@gmail.com","$2a$10$gBJBkrraNdHgi1fr6J7XDu1VtEtFuMZp8h2PxWScKcRng7.HgUBrG","Venkatesh Jaggaraju","8880300300","CUSTOMER",True,"2026-12-16 13:18:25.345042+05:30"
+5,"admin@quickchaat.com","$2a$10$2mFEAvJWUAjBTPTX6YtiEeD7I1p.aB8kro.EN.wBaL/KcA/Twgyn6","Platform Admin",NULL,"ADMIN",True,"2026-12-17 17:50:25.674163+05:30"
+6,"venkateshjaggaraju2002@gmail.com","$2a$10$ZiDAOGs3Th9lWbp3IeiIUOLB.OqG4jb8zHzWx8yG1IHP9xiDK2xmy","Venkatesh Jaggaraju","8880300300","RESTAURANT_OWNER",True,"2026-12-18 16:12:20.017354+05:30"
+7,"jaggarajuvenkatesh2000@gmail.com","$2a$10$5qZVLst7RK102P/iCaANo.3muxCwBhJ71WU6A61lfTyOIM15yjmUK","Venkatesh Jaggaraju","565757777579","DELIVERY_PARTNER",True,"2026-12-28 17:36:59.701491+05:30"
