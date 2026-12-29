@@ -1,0 +1,2 @@
+"id","customer_id","restaurant_id","status","total","delivery_address","payment_id","reservation_id","cancel_reason","created_at","updated_at"
+"6d36e254-34b7-4966-a46e-89985aa09817",4,1,"DELIVERED",47.00,"Nadaprabhu Kempegowda Metro Station, Majestic is located at Kempegowda Rd, Kempegowda, Sevashrama (Majestic), Bengaluru, Karnataka 560009.",NULL,"9923a341-ba78-49da-b3e8-0ccc1f6ebc10",NULL,"2026-12-28 13:55:25.960103+05:30","2026-12-29 10:28:19.044109+05:30"
