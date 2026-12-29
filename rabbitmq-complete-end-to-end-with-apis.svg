@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2350" viewBox="0 0 2400 2350">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#74899b"/></marker>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#1f3448}.title{font-size:42px;font-weight:700}.subtitle{font-size:22px;fill:#51677a}.head{font-size:18px;font-weight:700;fill:#fff}.api{font-size:18px}.key{font-family:Menlo,Consolas,monospace;font-size:18px;font-weight:700;fill:#123f61}.queue{font-family:Menlo,Consolas,monospace;font-size:16px;font-weight:600}.action{font-size:17px}.note{font-size:17px;fill:#435c70}</style></defs>
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="60" y="62" class="title">QuickChaat RabbitMQ · complete end-to-end flow</text>
+<text x="60" y="101" class="subtitle">Each row shows the producer/API, exact routing key and binding, queue, and listener action.</text>
+<rect x="60" y="125" width="2280" height="72" rx="14" fill="#fff0d6" stroke="#e1a340" stroke-width="2"/>
+<text x="84" y="155" class="api" style="font-weight:700">Shared durable topic exchange: quickchaat.events</text>
+<text x="84" y="181" class="api">RabbitMQ routes each event to every queue whose binding key matches the routing key.</text>
+
+<rect x="60" y="220" width="470" height="54" rx="10" fill="#315d7e"/>
+<text x="74" y="254" class="head" style="fill:#ffffff">PRODUCER + API / TRIGGER</text>
+<rect x="560" y="220" width="370" height="54" rx="10" fill="#315d7e"/>
+<text x="574" y="254" class="head" style="fill:#ffffff">ROUTING KEY</text>
+<text x="574" y="275" class="head" style="fill:#ffffff">(BINDING RULE)</text>
+<rect x="960" y="220" width="270" height="54" rx="10" fill="#a96516"/>
+<text x="974" y="254" class="head" style="fill:#ffffff">EXCHANGE</text>
+<rect x="1260" y="220" width="500" height="54" rx="10" fill="#3d5f91"/>
+<text x="1274" y="254" class="head" style="fill:#ffffff">BOUND QUEUE(S)</text>
+<rect x="1790" y="220" width="550" height="54" rx="10" fill="#347451"/>
+<text x="1804" y="254" class="head" style="fill:#ffffff">CONSUMER + ACTION</text>
+<rect x="60" y="284" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="315" class="api">Order Service</text>
+<text x="73" y="339" class="api">POST /api/orders</text>
+<text x="573" y="315" class="key">order.created</text>
+<text x="973" y="315" class="queue">quickchaat.events</text>
+<text x="1273" y="315" class="queue">inventory.order-created.queue</text>
+<text x="1803" y="315" class="action">InventoryListener</text>
+<text x="1803" y="340" class="action">Reserve stock</text>
+<rect x="60" y="432" width="2280" height="141" rx="10" fill="#edf3f8" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="463" class="api">Inventory Service</text>
+<text x="73" y="487" class="api">On order.created;</text>
+<text x="73" y="511" class="api">reservation succeeds</text>
+<text x="573" y="463" class="key">inventory.reserved</text>
+<text x="973" y="463" class="queue">quickchaat.events</text>
+<text x="1273" y="463" class="queue">order.inventory-reserved.queue</text>
+<text x="1803" y="463" class="action">OrderSagaListener</text>
+<text x="1803" y="488" class="action">Continue payment saga</text>
+<rect x="60" y="580" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="611" class="api">Inventory Service</text>
+<text x="73" y="635" class="api">On order.created;</text>
+<text x="73" y="659" class="api">reservation fails</text>
+<text x="573" y="611" class="key">inventory.reservation-failed</text>
+<text x="973" y="611" class="queue">quickchaat.events</text>
+<text x="1273" y="611" class="queue">order.inventory-failed.queue</text>
+<text x="1803" y="611" class="action">OrderSagaListener</text>
+<text x="1803" y="636" class="action">Cancel order</text>
+<rect x="60" y="728" width="2280" height="141" rx="10" fill="#edf3f8" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="759" class="api">Payment Service</text>
+<text x="73" y="783" class="api">POST /internal/payments/initiate</text>
+<text x="73" y="807" class="api">(called by Order Service)</text>
+<text x="573" y="759" class="key">payment.initiated</text>
+<text x="973" y="759" class="queue">quickchaat.events</text>
+<text x="1273" y="759" class="queue">notification.payment-initiated.queue</text>
+<text x="1803" y="759" class="action">NotificationListener</text>
+<text x="1803" y="784" class="action">Prompt customer to pay</text>
+<rect x="60" y="876" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="907" class="api">Payment Service</text>
+<text x="73" y="931" class="api">POST /api/payments/{paymentId}/verify</text>
+<text x="73" y="955" class="api">POST /api/payments/webhooks/provider</text>
+<text x="573" y="907" class="key">payment.successful</text>
+<text x="973" y="907" class="queue">quickchaat.events</text>
+<text x="1273" y="907" class="queue">order.payment-successful.queue</text>
+<text x="1273" y="932" class="queue">inventory.payment-successful.queue</text>
+<text x="1803" y="907" class="action">OrderSagaListener · confirm order</text>
+<text x="1803" y="932" class="action">InventoryListener · commit stock</text>
+<rect x="60" y="1024" width="2280" height="141" rx="10" fill="#edf3f8" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1055" class="api">Payment Service</text>
+<text x="73" y="1079" class="api">POST /api/payments/{paymentId}/verify</text>
+<text x="73" y="1103" class="api">POST /api/payments/webhooks/provider</text>
+<text x="573" y="1055" class="key">payment.failed</text>
+<text x="973" y="1055" class="queue">quickchaat.events</text>
+<text x="1273" y="1055" class="queue">order.payment-failed.queue</text>
+<text x="1803" y="1055" class="action">OrderSagaListener</text>
+<text x="1803" y="1080" class="action">Cancel unpaid order</text>
+<rect x="60" y="1172" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1203" class="api">Order Service</text>
+<text x="73" y="1227" class="api">After consuming payment.successful</text>
+<text x="573" y="1203" class="key">order.confirmed</text>
+<text x="973" y="1203" class="queue">quickchaat.events</text>
+<text x="1273" y="1203" class="queue">notification.order-confirmed.queue</text>
+<text x="1803" y="1203" class="action">NotificationListener</text>
+<text x="1803" y="1228" class="action">Send confirmation</text>
+<rect x="60" y="1320" width="2280" height="141" rx="10" fill="#edf3f8" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1351" class="api">Order Service</text>
+<text x="73" y="1375" class="api">POST /api/orders/{orderId}/cancel</text>
+<text x="73" y="1399" class="api">PATCH /api/orders/{orderId}/status</text>
+<text x="73" y="1423" class="api">(status=CANCELLED or automatic saga)</text>
+<text x="573" y="1351" class="key">order.cancelled</text>
+<text x="973" y="1351" class="queue">quickchaat.events</text>
+<text x="1273" y="1351" class="queue">inventory.order-cancelled.queue</text>
+<text x="1273" y="1376" class="queue">payment.order-cancelled.queue</text>
+<text x="1273" y="1401" class="queue">delivery.order-cancelled.queue</text>
+<text x="1273" y="1426" class="queue">notification.order-cancelled.queue</text>
+<text x="1803" y="1351" class="action">InventoryListener · release stock</text>
+<text x="1803" y="1376" class="action">PaymentListener · refund if due</text>
+<text x="1803" y="1401" class="action">DeliveryListener · cancel delivery</text>
+<text x="1803" y="1426" class="action">NotificationListener · notify customer</text>
+<rect x="60" y="1468" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1499" class="api">Order Service</text>
+<text x="73" y="1523" class="api">PATCH /api/orders/{orderId}/status</text>
+<text x="73" y="1547" class="api">(ACCEPTED / PREPARING / READY_FOR_PICKUP)</text>
+<text x="573" y="1499" class="key">order.status-changed</text>
+<text x="973" y="1499" class="queue">quickchaat.events</text>
+<text x="1273" y="1499" class="queue">notification.status-changed.queue</text>
+<text x="1803" y="1499" class="action">NotificationListener</text>
+<text x="1803" y="1524" class="action">Send status update</text>
+<rect x="60" y="1616" width="2280" height="141" rx="10" fill="#edf3f8" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1647" class="api">Order Service</text>
+<text x="73" y="1671" class="api">PATCH /api/orders/{orderId}/status</text>
+<text x="73" y="1695" class="api">(status=READY_FOR_PICKUP)</text>
+<text x="573" y="1647" class="key">order.ready-for-pickup</text>
+<text x="973" y="1647" class="queue">quickchaat.events</text>
+<text x="1273" y="1647" class="queue">delivery.ready-for-pickup.queue</text>
+<text x="1803" y="1647" class="action">DeliveryListener</text>
+<text x="1803" y="1672" class="action">Create delivery; try assignment</text>
+<rect x="60" y="1764" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1795" class="api">Delivery Service</text>
+<text x="73" y="1819" class="api">Triggered by ready-for-pickup</text>
+<text x="73" y="1843" class="api">or scheduled assignment retry</text>
+<text x="73" y="1867" class="api">(no public producer API)</text>
+<text x="573" y="1795" class="key">delivery.assigned</text>
+<text x="973" y="1795" class="queue">quickchaat.events</text>
+<text x="1273" y="1795" class="queue">order.delivery-assigned.queue</text>
+<text x="1273" y="1820" class="queue">notification.delivery-assigned.queue</text>
+<text x="1803" y="1795" class="action">OrderSagaListener · record assignment</text>
+<text x="1803" y="1820" class="action">NotificationListener · notify customer</text>
+<rect x="60" y="1912" width="2280" height="141" rx="10" fill="#edf3f8" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="1943" class="api">Delivery Service</text>
+<text x="73" y="1967" class="api">POST /api/deliveries/{id}/pickup</text>
+<text x="573" y="1943" class="key">delivery.picked-up</text>
+<text x="973" y="1943" class="queue">quickchaat.events</text>
+<text x="1273" y="1943" class="queue">order.picked-up.queue</text>
+<text x="1273" y="1968" class="queue">notification.picked-up.queue</text>
+<text x="1803" y="1943" class="action">OrderSagaListener · set OUT_FOR_DELIVERY</text>
+<text x="1803" y="1968" class="action">NotificationListener · on-the-way notice</text>
+<rect x="60" y="2060" width="2280" height="141" rx="10" fill="#ffffff" stroke="#cfdae4" stroke-width="1.3"/>
+<text x="73" y="2091" class="api">Delivery Service</text>
+<text x="73" y="2115" class="api">POST /api/deliveries/{id}/complete</text>
+<text x="573" y="2091" class="key">delivery.delivered</text>
+<text x="973" y="2091" class="queue">quickchaat.events</text>
+<text x="1273" y="2091" class="queue">order.delivered.queue</text>
+<text x="1273" y="2116" class="queue">notification.delivered.queue</text>
+<text x="1803" y="2091" class="action">OrderSagaListener · set DELIVERED</text>
+<text x="1803" y="2116" class="action">NotificationListener · delivered notice</text>
+<rect x="60" y="2213" width="2280" height="82" rx="12" fill="#eaf4ed" stroke="#b9d4bf" stroke-width="1.5"/>
+<text x="82" y="2243" class="note">API note: event-driven steps have no separate public API. Review submission is direct HTTP:</text>
+<text x="82" y="2268" class="note">POST /api/deliveries/order/{orderId}/review; it does not publish a RabbitMQ event.</text>
+</svg>
