@@ -1,2 +1,0 @@
-"id","order_id","customer_id","amount","status","provider_ref","failure_reason","created_at","updated_at"
-"bcd33554-e8f9-4075-a010-15755231bdb4","6d36e254-34b7-4966-a46e-89985aa09817",4,47.00,"SUCCESS","mock_c2dbc0a1-f8a0-4d15-b9dc-df5b601890e5",NULL,"2026-12-28 13:55:26.495785+05:30","2026-12-28 13:55:51.935667+05:30"
