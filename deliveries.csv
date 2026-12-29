@@ -1,2 +1,0 @@
-"id","order_id","restaurant_id","customer_id","partner_id","declined_partner_id","status","pickup_address","drop_address","pickup_lat","pickup_lng","created_at","updated_at"
-1,"6d36e254-34b7-4966-a46e-89985aa09817",1,4,1,NULL,"DELIVERED","3048, Mahakavi Kuvempu Rd, M.R Palya, Gayatrinagar, Rajajinagar, Bengaluru, Karnataka 560021","Nadaprabhu Kempegowda Metro Station, Majestic is located at Kempegowda Rd, Kempegowda, Sevashrama (Majestic), Bengaluru, Karnataka 560009.",12.998456,77.556951,"2026-12-29 10:27:57.151093+05:30","2026-12-29 10:28:19.030376+05:30"
