@@ -15,60 +15,61 @@ public final class Dtos {
     }
 
     public record AddCartItemRequest(@NotNull Long restaurantId,
-                                         @NotNull Long menuItemId,
-                                         @NotBlank String name,
-                                         @NotNull @Positive BigDecimal unitPrice,
-                                         @Min(1) @Max(50) int quantity){
+                                     @NotNull Long menuItemId,
+                                     @NotBlank String name,
+                                     @NotNull @Positive BigDecimal unitPrice,
+                                     @Min(1) @Max(50) int quantity){
     }
 
     public record CancelRequest(String reason){
     }
 
     public record CartItem(Long restaurantId,
-                               Long menuItemId,
-                               String name,
-                               BigDecimal unitPrice,
-                               int quantity){
+                           Long menuItemId,
+                           String name,
+                           BigDecimal unitPrice,
+                           int quantity){
     }
 
     public record CartResponse(Long restaurantId,
-                                   List<CartItem> items,
-                                   BigDecimal subtotal){
+                               List<CartItem> items,
+                               BigDecimal subtotal){
     }
 
     public record DeliveryDetails(UUID orderId,
-                                      Long customerId,
-                                      Long restaurantId,
-                                      String deliveryAddress){
+                                  Long customerId,
+                                  Long restaurantId,
+                                  String deliveryAddress,
+                                  List<OrderItemResponse> items){
     }
 
     public record InitiatePaymentRequest(UUID orderId,
-                                             Long customerId,
-                                             BigDecimal amount){
+                                         Long customerId,
+                                         BigDecimal amount){
     }
 
     public record OrderItemResponse(Long menuItemId,
-                                        String name,
-                                        BigDecimal unitPrice,
-                                        int quantity){
+                                    String name,
+                                    BigDecimal unitPrice,
+                                    int quantity){
     }
 
     public record OrderResponse(UUID id,
-                                    Long customerId,
-                                    Long restaurantId,
-                                    OrderStatus status,
-                                    BigDecimal total,
-                                    String deliveryAddress,
-                                    String cancelReason,
-                                    Instant createdAt,
-                                    List<OrderItemResponse> items){
+                                Long customerId,
+                                Long restaurantId,
+                                OrderStatus status,
+                                BigDecimal total,
+                                String deliveryAddress,
+                                String cancelReason,
+                                Instant createdAt,
+                                List<OrderItemResponse> items){
     }
 
     public record OrderSearchRequest(OrderStatus status){
     }
 
     public record PaymentResponse(UUID paymentId,
-                                      String status){
+                                  String status){
     }
 
     public record PlaceOrderRequest(@NotBlank String deliveryAddress){
@@ -81,21 +82,21 @@ public final class Dtos {
     }
 
     public record StatusResponse(UUID orderId,
-                                     OrderStatus status){
+                                 OrderStatus status){
     }
 
     public record StatusUpdateRequest(@NotNull OrderStatus status,
-                                          String note){
+                                      String note){
     }
 
     public record TrackingEvent(OrderStatus status,
-                                    String note,
-                                    Instant at){
+                                String note,
+                                Instant at){
     }
 
     public record TrackingResponse(UUID orderId,
-                                       OrderStatus current,
-                                       List<TrackingEvent> timeline){
+                                   OrderStatus current,
+                                   List<TrackingEvent> timeline){
     }
 
     public record ValidateRequest(Long restaurantId, List<Long> menuItemIds) {

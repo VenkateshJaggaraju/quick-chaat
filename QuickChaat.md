@@ -41,7 +41,7 @@
 
 4. MongoDB: feature-ai-service stores feature records in feature_records. notification-service stores notifications and user preferences, payment-related.
    
-   MongoDB compass(terminal not GUI)
+   MongoDB compass(or any terminal but not GUI)
 
 [//]: # (   mongosh "mongodb://localhost:27017/notification_db") 
    mongosh

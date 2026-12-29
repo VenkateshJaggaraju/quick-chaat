@@ -5,9 +5,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.Optional;
+import java.util.List;
 
 public interface ReviewRepository extends JpaRepository<DeliveryReview, Long> {
     Optional<DeliveryReview> findByDeliveryId(Long deliveryId);
+
+    List<DeliveryReview> findByPartnerIdOrderByCreatedAtDesc(Long partnerId);
+
+    List<DeliveryReview> findByRestaurantIdOrderByCreatedAtDesc(Long restaurantId);
 
     long countByPartnerId(Long partnerId);
 

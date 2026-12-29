@@ -4,6 +4,7 @@ import com.quickchaat.common.common.ApiException;
 import com.quickchaat.delivery.dto.Dtos.Location;
 import com.quickchaat.delivery.dto.Dtos.RestaurantInfo;
 import com.quickchaat.delivery.dto.Dtos.DeliveryDetails;
+import com.quickchaat.delivery.dto.Dtos.CustomerInfo;
 
 import java.util.UUID;
 
@@ -30,6 +31,19 @@ public final class Clients {
     public interface OrderClient {
         @GetMapping("/internal/orders/{id}/delivery-details")
         DeliveryDetails details(@PathVariable UUID id);
+    }
+
+    @FeignClient(name = "user-service", fallback = UserFallback.class)
+    public interface UserClient {
+        @GetMapping("/internal/users/{id}")
+        CustomerInfo get(@PathVariable Long id);
+    }
+
+    @Component
+    static class UserFallback implements UserClient {
+        public CustomerInfo get(Long id) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "User service unavailable");
+        }
     }
 
     @Component

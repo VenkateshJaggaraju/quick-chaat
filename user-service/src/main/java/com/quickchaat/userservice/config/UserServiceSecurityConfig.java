@@ -50,8 +50,8 @@ public class UserServiceSecurityConfig {
     @Bean
     @Order(1)
     SecurityFilterChain userServiceSecurityFilterChain(HttpSecurity http,
-            DaoAuthenticationProvider provider,
-            QuickChaatJwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
+                                                       DaoAuthenticationProvider provider,
+                                                       QuickChaatJwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 // OAuth2 authorization state needs a short-lived session; API calls remain bearer-JWT based.
@@ -63,7 +63,7 @@ public class UserServiceSecurityConfig {
                         .requestMatchers("/verify-registration.html")
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/actuator/health")
+                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/internal/users/**")
                         .permitAll()
                         .anyRequest()
                         .authenticated()

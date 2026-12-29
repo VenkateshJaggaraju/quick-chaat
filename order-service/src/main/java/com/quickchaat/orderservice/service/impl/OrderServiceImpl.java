@@ -237,8 +237,12 @@ public class OrderServiceImpl implements OrderService {
     @Transactional(readOnly = true)
     public DeliveryDetails deliveryDetails(UUID id) {
         Order order = find(id);
+        List<OrderItemResponse> items = order.getItems().stream()
+                .map(item -> new OrderItemResponse(item.getMenuItemId(), item.getName(),
+                        item.getUnitPrice(), item.getQuantity()))
+                .toList();
         return new DeliveryDetails(order.getId(), order.getCustomerId(), order.getRestaurantId(),
-                order.getDeliveryAddress());
+                order.getDeliveryAddress(), items);
     }
 
     @Override
@@ -278,7 +282,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public PageResponse<OrderResponse> forRestaurant(AuthUser user, Long restaurantId,
-                                                       OrderStatus status, Pageable pageable) {
+                                                     OrderStatus status, Pageable pageable) {
         checkOwner(user, restaurantId);
         return PageResponse.of(orderRepository.findAll(OrderSpecs.filter(null, restaurantId, status), pageable)
                 .map(orderMapper::toResponse));

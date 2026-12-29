@@ -1,6 +1,9 @@
 package com.quickchaat.delivery.controller;
 
 import com.quickchaat.delivery.constants.DeliveryStatus;
+import com.quickchaat.delivery.client.Clients.RestaurantClient;
+import com.quickchaat.delivery.client.Clients.OrderClient;
+import com.quickchaat.delivery.client.Clients.UserClient;
 
 import com.quickchaat.common.common.ApiException;
 import com.quickchaat.common.common.AuthUser;
@@ -8,10 +11,14 @@ import com.quickchaat.delivery.model.Delivery;
 import com.quickchaat.delivery.dto.Dtos.ReviewRequest;
 import com.quickchaat.delivery.dto.Dtos.ReviewResponse;
 import com.quickchaat.delivery.dto.Dtos.RatingSummary;
+import com.quickchaat.delivery.dto.Dtos.CustomerReviewResponse;
 import com.quickchaat.delivery.model.DeliveryReview;
 import com.quickchaat.delivery.repo.DeliveryRepository;
 import com.quickchaat.delivery.repo.PartnerRepository;
 import com.quickchaat.delivery.repo.ReviewRepository;
+import com.quickchaat.delivery.dto.Dtos.RestaurantInfo;
+import com.quickchaat.delivery.dto.Dtos.CustomerInfo;
+import com.quickchaat.delivery.dto.Dtos.DeliveryDetails;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -21,6 +28,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/deliveries")
@@ -32,6 +40,12 @@ public class ReviewController {
     private DeliveryRepository deliveryRepository;
     @Autowired
     private PartnerRepository partnerRepository;
+    @Autowired
+    private RestaurantClient restaurantClient;
+    @Autowired
+    private OrderClient orderClient;
+    @Autowired
+    private UserClient userClient;
 
     @PostMapping("/order/{orderId}/review")
     @ResponseStatus(HttpStatus.CREATED)
@@ -75,11 +89,44 @@ public class ReviewController {
         return new RatingSummary(reviewRepository.averageForPartner(id), reviewRepository.countByPartnerId(id));
     }
 
+    @GetMapping("/reviews/partner/me/reviews")
+    @PreAuthorize("hasRole('DELIVERY_PARTNER')")
+    public List<CustomerReviewResponse> partnerReviews(@AuthenticationPrincipal AuthUser user) {
+        Long id = partnerRepository.findByUserId(user.id())
+                .orElseThrow(() -> ApiException.notFound("Not registered as a delivery partner"))
+                .getId();
+        return reviewRepository.findByPartnerIdOrderByCreatedAtDesc(id).stream()
+                .map(this::toCustomerReview)
+                .toList();
+    }
+
     @GetMapping("/reviews/restaurant/{restaurantId}")
     @PreAuthorize("isAuthenticated()")
     public RatingSummary restaurant(@PathVariable Long restaurantId) {
         return new RatingSummary(reviewRepository.averageForRestaurant(restaurantId),
                 reviewRepository.countByRestaurantId(restaurantId));
+    }
+
+    @GetMapping("/reviews/restaurant/{restaurantId}/reviews")
+    @PreAuthorize("hasRole('RESTAURANT_OWNER')")
+    public List<CustomerReviewResponse> restaurantReviews(@AuthenticationPrincipal AuthUser user,
+                                                          @PathVariable Long restaurantId) {
+        RestaurantInfo restaurant = restaurantClient.info(restaurantId);
+        if (!user.id().equals(restaurant.ownerId()))
+            throw ApiException.forbidden("Not your restaurant");
+        return reviewRepository.findByRestaurantIdOrderByCreatedAtDesc(restaurantId).stream()
+                .map(this::toCustomerReview)
+                .toList();
+    }
+
+    private CustomerReviewResponse toCustomerReview(DeliveryReview review) {
+        Delivery delivery = deliveryRepository.findById(review.getDeliveryId())
+                .orElseThrow(() -> ApiException.notFound("Delivery not found"));
+        CustomerInfo customer = userClient.get(review.getCustomerId());
+        DeliveryDetails order = orderClient.details(delivery.getOrderId());
+        return new CustomerReviewResponse(review.getDeliveryId(), customer.email(), order.items(),
+                review.getPartnerRating(), review.getRestaurantRating(),
+                review.getComment(), review.getCreatedAt());
     }
 
     private Delivery ownDelivery(AuthUser user, UUID orderId) {
