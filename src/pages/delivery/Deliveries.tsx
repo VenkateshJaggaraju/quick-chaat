@@ -58,6 +58,7 @@ export const Deliveries = () => {
   const rating = useQuery({
     queryKey: ['partner-rating'],
     enabled: !!partner.data,
+    refetchInterval: 15000,
     queryFn: async () => (await api.get<RatingSummary>('/api/deliveries/reviews/partner/me')).data,
   })
 

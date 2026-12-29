@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api } from '../../api/client'
+import { api, errorMessage } from '../../api/client'
 import { useAuth } from '../../auth/AuthContext'
 import { Empty, StatusBadge, money } from '../../components/ui'
 import type { Delivery, Order, Page } from '../../types'
@@ -12,7 +12,12 @@ export const MyOrders = () => {
   const customerOrders = useQuery({
     queryKey: ['orders', page],
     enabled: user?.role === 'CUSTOMER',
-    queryFn: async () => (await api.get<Page<Order>>('/api/orders', { params: { page, size: 10 } })).data,
+    queryFn: async () =>
+      (
+        await api.post<Page<Order>>('/api/orders/search', {}, {
+          params: { page, size: 10 },
+        })
+      ).data,
   })
   const partnerDeliveries = useQuery({
     queryKey: ['deliveries'],
@@ -48,6 +53,16 @@ export const MyOrders = () => {
   }
 
   const data = customerOrders.data
+  if (customerOrders.isLoading) {
+    return <p className="py-8 text-center text-stone-500">Loading your orders…</p>
+  }
+  if (customerOrders.isError) {
+    return (
+      <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">
+        Could not load your orders: {errorMessage(customerOrders.error)}
+      </p>
+    )
+  }
   if (data && data.content.length === 0) return <Empty>No orders yet.</Empty>
 
   return (
@@ -57,6 +72,11 @@ export const MyOrders = () => {
           <div>
             <p className="myorders-utility-3">{order.items.map((item) => `${item.quantity}× ${item.name}`).join(', ')}</p>
             <p className="myorders-utility-4">{new Date(order.createdAt).toLocaleString()} · {money(order.total)}</p>
+            {order.status === 'DELIVERED' && (
+              <p className="mt-2 text-sm font-semibold text-orange-700">
+                Review your order
+              </p>
+            )}
           </div>
           <StatusBadge status={order.status} />
         </Link>

@@ -31,3 +31,7 @@
 .deliveries-utility-8 {
   @apply flex gap-2;
 }
+
+.deliveries-field {
+  @apply w-full;
+}

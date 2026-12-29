@@ -66,27 +66,34 @@ export const Shell = ({ children }: { children: ReactNode }) => {
             </NavLink>
             {user?.role !== 'RESTAURANT_OWNER' && (
               <>
-                <NavLink
-                  to="/cart"
-                  end
-                  onClick={(event) => {
-                    if (user && user.role !== 'CUSTOMER') event.preventDefault()
-                  }}
-                  aria-disabled={!!user && user.role !== 'CUSTOMER'}
-                  title={user && user.role !== 'CUSTOMER' ? 'Cart is available to customers only' : undefined}
-                  className={({ isActive }) => {
-                    const restricted = !!user && user.role !== 'CUSTOMER'
-                    return `${isActive ? 'shell-nav-link--active' : 'shell-nav-link'} ${restricted ? 'shell-nav-link--restricted' : ''}`
-                  }}
-                >
-                  Cart
-                </NavLink>
+                {user?.role !== 'DELIVERY_PARTNER' && (
+                  <NavLink
+                    to="/cart"
+                    end
+                    onClick={(event) => {
+                      if (user && user.role !== 'CUSTOMER') event.preventDefault()
+                    }}
+                    aria-disabled={!!user && user.role !== 'CUSTOMER'}
+                    title={user && user.role !== 'CUSTOMER' ? 'Cart is available to customers only' : undefined}
+                    className={({ isActive }) => {
+                      const restricted = !!user && user.role !== 'CUSTOMER'
+                      return `${isActive ? 'shell-nav-link--active' : 'shell-nav-link'} ${restricted ? 'shell-nav-link--restricted' : ''}`
+                    }}
+                  >
+                    Cart
+                  </NavLink>
+                )}
                 <NavLink to="/orders" end className={navLinkClass}>My orders</NavLink>
               </>
             )}
             {(!user || user.role === 'CUSTOMER') && (
               <NavLink to="/restaurants" end className={navLinkClass}>
                 Restaurants
+              </NavLink>
+            )}
+            {user && ['RESTAURANT_OWNER', 'DELIVERY_PARTNER'].includes(user.role) && (
+              <NavLink to="/reviews" end className={navLinkClass}>
+                Reviews
               </NavLink>
             )}
             <NavLink to="/games" className={navLinkClass}>Games</NavLink>

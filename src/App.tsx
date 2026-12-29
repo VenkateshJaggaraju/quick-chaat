@@ -27,6 +27,7 @@ import { AdminUsers } from './pages/admin/AdminUsers'
 import { AdminOverview } from './pages/admin/AdminOverview'
 import { AdminRestaurants } from './pages/admin/AdminRestaurants'
 import { Notifications } from './pages/Notifications'
+import { Reviews } from './pages/Reviews'
 import { OAuthCallback } from './pages/OAuthCallback'
 import { VerifyRegistration } from './pages/VerifyRegistration'
 import { ForgotPasswordOtp } from './pages/ForgotPasswordOtp'
@@ -69,6 +70,17 @@ function OrdersRoute() {
   }
 
   return <Shell><MyOrders /></Shell>
+}
+
+function ReviewsRoute() {
+  const { user } = useAuth()
+
+  if (!user) return <Navigate to="/login" replace />
+  if (user.role !== 'RESTAURANT_OWNER' && user.role !== 'DELIVERY_PARTNER') {
+    return <Navigate to={homeFor(user.role)} replace />
+  }
+
+  return <Shell><Reviews /></Shell>
 }
 
 function PublicHome() {
@@ -161,6 +173,7 @@ const router = createBrowserRouter([
     ],
   },
   { path: '/orders', element: <OrdersRoute /> },
+  { path: '/reviews', element: <ReviewsRoute /> },
   {
     path: '/restaurant',
     element: <Guard role="RESTAURANT_OWNER" />,

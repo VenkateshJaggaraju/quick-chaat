@@ -1,0 +1,29 @@
+@reference "./index.css";
+
+.review-form {
+  @apply space-y-3;
+}
+
+.review-title {
+  @apply font-medium;
+}
+
+.review-row {
+  @apply flex items-center justify-between gap-3 text-sm;
+}
+
+.review-star {
+  @apply cursor-pointer px-1 text-2xl text-stone-300;
+}
+
+.review-star--on {
+  @apply text-amber-500;
+}
+
+.review-comment {
+  @apply w-full;
+}
+
+.review-done {
+  @apply text-sm;
+}
