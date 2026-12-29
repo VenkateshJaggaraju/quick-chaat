@@ -1,0 +1,96 @@
+[{
+  "_id": {
+    "$oid": "6b333dd0830cc30bafbee5e9"
+  },
+  "userId": {
+    "$numberLong": "4"
+  },
+  "type": "ORDER",
+  "title": "Order update",
+  "body": "#6d36e254 is now accepted.",
+  "read": true,
+  "createdAt": {
+    "$date": "2026-12-29T04:57:52.888Z"
+  },
+  "_class": "com.quickchaat.notification.model.Notification"
+},
+{
+  "_id": {
+    "$oid": "6b333dd2830cc30bafbee5ea"
+  },
+  "userId": {
+    "$numberLong": "4"
+  },
+  "type": "ORDER",
+  "title": "Order update",
+  "body": "#6d36e254 is now preparing.",
+  "read": true,
+  "createdAt": {
+    "$date": "2026-12-29T04:57:54.969Z"
+  },
+  "_class": "com.quickchaat.notification.model.Notification"
+},
+{
+  "_id": {
+    "$oid": "6b333dd5830cc30bafbee5eb"
+  },
+  "userId": {
+    "$numberLong": "4"
+  },
+  "type": "ORDER",
+  "title": "Order update",
+  "body": "#6d36e254 is now ready for pickup.",
+  "read": true,
+  "createdAt": {
+    "$date": "2026-12-29T04:57:57.055Z"
+  },
+  "_class": "com.quickchaat.notification.model.Notification"
+},
+{
+  "_id": {
+    "$oid": "6b333dd5830cc30bafbee5ec"
+  },
+  "userId": {
+    "$numberLong": "4"
+  },
+  "type": "DELIVERY",
+  "title": "Courier assigned",
+  "body": "A delivery partner will pick up order #6d36e254 shortly.",
+  "read": true,
+  "createdAt": {
+    "$date": "2026-12-29T04:57:57.184Z"
+  },
+  "_class": "com.quickchaat.notification.model.Notification"
+},
+{
+  "_id": {
+    "$oid": "6b333de9830cc30bafbee5ed"
+  },
+  "userId": {
+    "$numberLong": "4"
+  },
+  "type": "DELIVERY",
+  "title": "On the way",
+  "body": "Order #6d36e254 has been picked up.",
+  "read": true,
+  "createdAt": {
+    "$date": "2026-12-29T04:58:17.502Z"
+  },
+  "_class": "com.quickchaat.notification.model.Notification"
+},
+{
+  "_id": {
+    "$oid": "6b333deb830cc30bafbee5ee"
+  },
+  "userId": {
+    "$numberLong": "4"
+  },
+  "type": "DELIVERY",
+  "title": "Delivered",
+  "body": "Order #6d36e254 has arrived. Enjoy your meal!",
+  "read": true,
+  "createdAt": {
+    "$date": "2026-12-29T04:58:19.043Z"
+  },
+  "_class": "com.quickchaat.notification.model.Notification"
+}]
