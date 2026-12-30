@@ -30,7 +30,9 @@ public class OrderController {
 
     @PostMapping("/api/orders/search")
     @PreAuthorize("hasRole('CUSTOMER')")
-    public PageResponse<OrderResponse> mine(@AuthenticationPrincipal AuthUser user, @RequestBody(required = false) OrderSearchRequest request, Pageable pageable) {
+    public PageResponse<OrderResponse> mine(@AuthenticationPrincipal AuthUser user,
+                                            @RequestBody(required = false) OrderSearchRequest request,
+                                            Pageable pageable) {
         return orderService.mine(user.id(), request == null ? null : request.status(), pageable);
     }
 
@@ -54,7 +56,8 @@ public class OrderController {
 
     @PostMapping("/api/orders/{orderId}/cancel")
     @PreAuthorize("hasAnyRole('CUSTOMER','ADMIN')")
-    public OrderResponse cancel(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId, @RequestBody(required = false) CancelRequest request) {
+    public OrderResponse cancel(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId,
+                                @RequestBody(required = false) CancelRequest request) {
         return orderService.cancel(user, orderId, request == null ? null : request.reason());
     }
 

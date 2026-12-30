@@ -1,0 +1,165 @@
+RabbitMQ publisher-subscriber flow
+
+Exchange: quickchaat.events
+
+******************************************************************************************************************
+1. Order created
+
+Trigger API: POST /api/orders
+
+Publisher: OrderService
+Event: OrderCreated
+Routing key: order.created
+Queue: inventory.order-created.queue
+Subscriber: InventoryService
+
+Follow-up: InventoryService publishes InventoryReserved (inventory.reserved) if stock is reserved, or InventoryReservationFailed (inventory.reservation-failed) if reservation fails.
+
+******************************************************************************************************************
+2. Inventory reserved
+
+Trigger: InventoryService consumes OrderCreated from inventory.order-created.queue and successfully reserves stock. No separate HTTP API triggers this publish.
+
+Publisher: InventoryService
+Event: InventoryReserved
+Routing key: inventory.reserved
+Queue: order.inventory-reserved.queue
+Subscriber: OrderService
+
+Follow-up: OrderService initiates payment through its internal HTTP call to PaymentService: POST /internal/payments/initiate.
+
+******************************************************************************************************************
+3. Inventory reservation failed
+
+Trigger: InventoryService consumes OrderCreated from inventory.order-created.queue and reservation fails. No separate HTTP API triggers this publish.
+
+Publisher: InventoryService
+Event: InventoryReservationFailed
+Routing key: inventory.reservation-failed
+Queue: order.inventory-failed.queue
+Subscriber: OrderService
+
+Follow-up: OrderService cancels the order and publishes OrderCancelled.
+
+******************************************************************************************************************
+4. Payment initiated
+
+Trigger APIs:
+  POST /internal/payments/initiate (called by OrderService after inventory reservation)
+  POST /api/payments (customer payment initiation/re-initiation)
+
+Publisher: PaymentService
+Event: PaymentInitiated
+Routing key: payment.initiated
+Queue/subscriber: none found in the RabbitMQ bindings/listeners.
+
+******************************************************************************************************************
+5. Payment successful
+
+Trigger API: POST /api/payments/{paymentId}/verify with success=true, or POST /api/payments/webhooks/provider with success=true.
+
+Publisher: PaymentService
+Event: PaymentSuccessful
+Routing key: payment.successful
+Queues/subscribers:
+  order.payment-successful.queue -> OrderService
+  inventory.payment-successful.queue -> InventoryService
+
+Follow-up: OrderService confirms the order; InventoryService confirms the reservation.
+
+******************************************************************************************************************
+6. Payment failed
+
+Trigger API: POST /api/payments/{paymentId}/verify with success=false, or POST /api/payments/webhooks/provider with success=false.
+
+Publisher: PaymentService
+Event: PaymentFailed
+Routing key: payment.failed
+Queue: order.payment-failed.queue
+Subscriber: OrderService
+
+Follow-up: OrderService cancels the order.
+
+******************************************************************************************************************
+7. Order confirmed
+
+Trigger: OrderService handles PaymentSuccessful from order.payment-successful.queue and confirms an order in PAYMENT_PENDING status. No direct API triggers this publish.
+
+Publisher: OrderService
+Event: OrderConfirmed
+Routing key: order.confirmed
+Queue/subscriber: none found in the RabbitMQ bindings/listeners.
+
+******************************************************************************************************************
+8. Order cancelled
+
+Trigger APIs:
+  POST /api/orders/{orderId}/cancel (customer/admin cancellation)
+  PATCH /api/orders/{orderId}/status with status=CANCELLED (restaurant/admin rejection)
+Also published by OrderService during saga handling when inventory reservation fails, payment fails, payment initiation fails, or payment succeeds after the order was already cancelled.
+
+Publisher: OrderService
+Event: OrderCancelled
+Routing key: order.cancelled
+Queues/subscribers:
+  inventory.order-cancelled.queue -> InventoryService
+  payment.order-cancelled.queue -> PaymentService (refunds if refundRequired=true)
+  delivery.order-cancelled.queue -> DeliveryService
+
+******************************************************************************************************************
+9. Order status changed
+
+Trigger API: PATCH /api/orders/{orderId}/status with status=ACCEPTED, PREPARING, or READY_FOR_PICKUP.
+
+Publisher: OrderService
+Event: OrderStatusChanged
+Routing key: order.status-changed
+Queue/subscriber: none found in the RabbitMQ bindings/listeners.
+
+******************************************************************************************************************
+10. Order ready for pickup
+
+Trigger API: PATCH /api/orders/{orderId}/status with status=READY_FOR_PICKUP.
+
+Publisher: OrderService
+Event: OrderReadyForPickup
+Routing key: order.ready-for-pickup
+Queue: delivery.ready-for-pickup.queue
+Subscriber: DeliveryService
+
+Follow-up: DeliveryService creates/updates a delivery and attempts courier assignment; a scheduled retry also attempts assignment when no courier is available.
+
+******************************************************************************************************************
+11. Delivery assigned
+
+Trigger: DeliveryService successfully assigns a courier after handling OrderReadyForPickup, or during its scheduled retry. No direct API triggers this publish.
+
+Publisher: DeliveryService
+Event: DeliveryAssigned
+Routing key: delivery.assigned
+Queue: order.delivery-assigned.queue
+Subscriber: OrderService
+
+******************************************************************************************************************
+12. Order picked up
+
+Trigger API: POST /api/deliveries/{id}/pickup (delivery partner marks pickup).
+
+Publisher: DeliveryService
+Event: OrderPickedUp
+Routing key: delivery.picked-up
+Queue: order.picked-up.queue
+Subscriber: OrderService
+
+******************************************************************************************************************
+13. Order delivered
+
+Trigger API: POST /api/deliveries/{id}/complete (delivery partner marks delivery complete).
+
+Publisher: DeliveryService
+Event: OrderDelivered
+Routing key: delivery.delivered
+Queue: order.delivered.queue
+Subscriber: OrderService
+
+******************************************************************************************************************

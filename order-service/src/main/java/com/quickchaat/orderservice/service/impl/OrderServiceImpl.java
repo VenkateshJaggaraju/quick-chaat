@@ -67,8 +67,8 @@ public class OrderServiceImpl implements OrderService {
         CartResponse cart = cartService.get(customerId);
         if (cart.items().isEmpty()) throw ApiException.badRequest("Cart is empty");
 
-        List<Events.Item> lines = validatedLines(cart);
-        BigDecimal total = lines.stream()
+        List<Events.Item> items = validatedLines(cart);
+        BigDecimal total = items.stream()
                 .map(line -> line.unitPrice().multiply(BigDecimal.valueOf(line.quantity())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
@@ -77,7 +77,7 @@ public class OrderServiceImpl implements OrderService {
         order.setRestaurantId(cart.restaurantId());
         order.setDeliveryAddress(request.deliveryAddress());
         order.setTotal(total);
-        for (Events.Item line : lines) {
+        for (Events.Item line : items) {
             OrderItem item = new OrderItem();
             item.setMenuItemId(line.menuItemId());
             item.setName(line.name());
@@ -89,7 +89,7 @@ public class OrderServiceImpl implements OrderService {
         order = orderRepository.save(order);
         historyRepository.save(new OrderStatusHistory(order.getId(), OrderStatus.PENDING, "Order placed"));
         eventPublisher.publish(Topology.ORDER_CREATED,
-                new Events.OrderCreated(order.getId(), customerId, order.getRestaurantId(), lines, total));
+                new Events.OrderCreated(order.getId(), customerId, order.getRestaurantId(), items, total));
         cartService.clear(customerId);
         return orderMapper.toResponse(order);
     }
@@ -105,8 +105,11 @@ public class OrderServiceImpl implements OrderService {
         if (!restaurant.open() || !restaurant.approved())
             throw ApiException.conflict("Restaurant is not accepting orders");
 
-        Map<Long, ValidatedItem> validated = menuClient.validate(new ValidateRequest(
-                        cart.restaurantId(), cart.items().stream().map(CartItem::menuItemId).toList()))
+        Map<Long, ValidatedItem> validated = menuClient.validate(
+                    new ValidateRequest(
+                            cart.restaurantId(), cart.items().stream().map(CartItem::menuItemId).toList()
+                    )
+                )
                 .stream()
                 .collect(Collectors.toMap(ValidatedItem::menuItemId, Function.identity()));
 

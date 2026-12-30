@@ -157,9 +157,20 @@ public class MenuServiceImpl implements MenuService {
      */
     @Transactional(readOnly = true)
     public List<ValidatedItem> validate(ValidateRequest request) {
-        var found = menuItemRepository.findByRestaurantIdAndIdIn(request.restaurantId(), request.menuItemIds()).stream().map(menuMapper::toValidated).toList();
+        var found = menuItemRepository
+                                .findByRestaurantIdAndIdIn(request.restaurantId(), request.menuItemIds())
+                                .stream()
+                                .map(menuMapper::toValidated)
+                                .toList();
+
         var foundIds = found.stream().map(ValidatedItem::menuItemId).toList();
-        var missing = request.menuItemIds().stream().filter(id -> !foundIds.contains(id)).map(id -> new ValidatedItem(id, "Unknown item", BigDecimal.ZERO, false)).toList();
+        var missing = request
+                        .menuItemIds()
+                        .stream()
+                        .filter(id -> !foundIds.contains(id))
+                        .map(id -> new ValidatedItem(id, "Unknown item", BigDecimal.ZERO, false))
+                        .toList();
+
         return java.util.stream.Stream.concat(found.stream(), missing.stream()).toList();
     }
 }

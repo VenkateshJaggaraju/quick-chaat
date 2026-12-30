@@ -93,15 +93,24 @@ public class RestaurantServiceImpl implements RestaurantService {
     @Transactional(readOnly = true)
     public List<RestaurantResponse> nearby(double lat, double lng, double radiusKm, int limit) {
         double dLat = radiusKm / 111.0, dLng = radiusKm / (111.0 * Math.max(Math.cos(Math.toRadians(lat)), 0.01));
-        return restaurantRepository.findAll(RestaurantSpecs.inBox(lat - dLat, lat + dLat, lng - dLng, lng + dLng)).stream()
-                .map(r -> restaurantMapper.toResponse(r).withDistance(haversineKm(lat, lng, r.getLatitude(), r.getLongitude())))
-                .filter(r -> r.distanceKm() <= radiusKm).sorted(Comparator.comparing(RestaurantResponse::distanceKm)).limit(limit).toList();
+        return restaurantRepository
+                .findAll(RestaurantSpecs.inBox(lat - dLat, lat + dLat, lng - dLng, lng + dLng))
+                .stream()
+                .map(restaurant -> restaurantMapper
+                        .toResponse(restaurant)
+                        .withDistance(haversineKm(lat, lng, restaurant.getLatitude(), restaurant.getLongitude()))
+                )
+                .filter(response -> response.distanceKm() <= radiusKm)
+                .sorted(Comparator.comparing(RestaurantResponse::distanceKm))
+                .limit(limit)
+                .toList();
     }
 
     @Transactional(readOnly = true)
     public RestaurantInfo info(Long id) {
         Restaurant restaurant = find(id);
-        return new RestaurantInfo(restaurant.getId(), restaurant.getOwnerId(), restaurant.getName(), restaurant.isOpen(), restaurant.getApprovalStatus() == RestaurantApproval.APPROVED);
+        return new RestaurantInfo(restaurant.getId(), restaurant.getOwnerId(), restaurant.getName(), restaurant.isOpen(),
+                restaurant.getApprovalStatus() == RestaurantApproval.APPROVED);
     }
 
     @Transactional(readOnly = true)
