@@ -96,6 +96,12 @@ HLEN cart:<customerId>       # number of distinct menu items
 | `feature-ai-service` | Feature records, in `feature_records` |
 | `notification-service` | Notifications, user preferences and payment-related data |
 
+MongoDB connection URL
+
+mongodb://localhost:27017/notification_db
+
+mongodb://localhost:27017/quickchaat_features
+
 Use the **MongoDB Shell** in a terminal (not the Compass GUI):
 
 ```bash
