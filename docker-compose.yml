@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
 
   rabbitmq:
-    image: rabbitmq:3-management
+    image: rabbitmq:4-management
     container_name: quickchaat-rabbitmq
     ports:
       - "5672:5672"
@@ -17,6 +17,7 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_VHOST: /quickchaat
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
     restart: unless-stopped
