@@ -1,9 +1,7 @@
 steps to run app:
 1. check whether redis, RabbitMQ are running or not through Docker. Ifn't run it.
-   
-   docker run -d --name <redis_container_name> -p 6379:6379 redis:7-alpine
-   
-   docker run -d --name <rabbitmq_container_name> -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+
+    docker compose up -d
 
    RabbitMQ access portal credentials(username and password are guest, by default): http://localhost:15672/
 
