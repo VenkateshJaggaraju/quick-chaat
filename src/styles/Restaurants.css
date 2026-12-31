@@ -77,9 +77,9 @@
   @apply overflow-hidden rounded-xl border border-stone-700 bg-[#111];
 }
 
-.restaurants-utility-14 {
+/* .restaurants-utility-14 {
   @apply h-40 w-full object-cover;
-}
+} */
 
 .restaurants-utility-15 {
   @apply p-4;

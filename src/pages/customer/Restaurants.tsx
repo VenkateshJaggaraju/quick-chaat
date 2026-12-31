@@ -118,12 +118,11 @@ export const Restaurants = () => {
             key={restaurant.id}
             className="restaurants-utility-13"
           >
-            {restaurant.imageUrl ? (
+            {/* {restaurant.imageUrl ? (
               <img src={restaurant.imageUrl} alt="" className="restaurants-utility-14" />
-            ) : null}
+            ) : null} */}
             <div className="restaurants-utility-15">
               <h2 className="restaurants-utility-16">{restaurant.name}</h2>
-              {restaurant.cuisine ? <p className="restaurants-utility-17">{restaurant.cuisine}</p> : null}
               {restaurant.address ? <p className="restaurants-utility-17">{restaurant.address}</p> : null}
               <p className="restaurants-utility-18">{restaurant.open ? 'Open' : 'Closed'}</p>
               {restaurant.approvalStatus === 'APPROVED' ? (

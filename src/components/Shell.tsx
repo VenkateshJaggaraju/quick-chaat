@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { homeFor, useAuth } from '../auth/AuthContext'
+import ChatBot from './ai_service/ChatBot'
 import logo from '../assets/quick-chaat.jpg'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -144,6 +145,7 @@ export const Shell = ({ children }: { children: ReactNode }) => {
       </header>
 
       <main className="shell-utility-13">{children}</main>
+      <ChatBot />
     </div>
   )
 }
