@@ -1,3 +1,4 @@
 databaseChangeLog:
   - include: { file: db/changelog/001-init.sql }
   - include: { file: db/changelog/002-delivery-reviews.sql }
+  - include: { file: db/changelog/003-delivery-reviews-id.sql }
